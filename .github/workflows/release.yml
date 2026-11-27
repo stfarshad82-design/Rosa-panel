@@ -38,9 +38,10 @@ jobs:
         run: |
           source app-version.env
           mkdir -p www
-          sed "s/const CURRENT_APP_VERSION = [0-9]*;/const CURRENT_APP_VERSION = $VERSION_CODE;/" index.html > www/index.html
+          sed -e "s/const CURRENT_APP_VERSION = [0-9]*;/const CURRENT_APP_VERSION = $VERSION_CODE;/" -e "s/const CURRENT_APP_VERSION_NAME = '[^']*';/const CURRENT_APP_VERSION_NAME = '$VERSION_NAME';/" index.html > www/index.html
           npm install
           npx cap add android
+          python3 myket-android/patch_android.py
           if [ ! -f assets/icon.png ]; then
             echo "::error::فایل assets/icon.png در ریپو پیدا نشد (باید داخل پوشه assets باشد)"
             exit 1
