@@ -518,7 +518,7 @@
     }
     .amount-btn {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border: 1.5px solid var(--border-color);
       padding: 12px 6px;
       border-radius: 14px;
       font-size: 13px;
@@ -526,6 +526,37 @@
       color: var(--text-main);
       text-align: center;
       cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .amount-btn:active { transform: scale(0.96); }
+    .amount-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.32);
+    }
+    .mk-sub-credit {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.82;
+      margin-top: 3px;
+    }
+    .mk-recover-link {
+      width: 100%;
+      background: transparent;
+      border: 1px dashed var(--border-color);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     /* نوار ناوبری پایینی */
@@ -737,31 +768,47 @@
       <div style="font-size: 28px; font-weight: 900;"><span id="walletBalanceBig">۰</span> تومان</div>
     </div>
 
-    <div class="form-group">
-      <label class="form-label">مبلغ شارژ (تومان)</label>
-      <div class="input-with-action">
-        <input type="number" id="chargeAmountInput" placeholder="مبلغ دلخواه را وارد کنید">
-        <span style="font-size: 12px; color: var(--text-muted);">تومان</span>
+    <div id="gatewayBox"></div>
+
+    <!-- بخش مبلغ دلخواه (برای کارت‌به‌کارت و دیجی‌پی) -->
+    <div id="customAmountArea">
+      <div class="form-group">
+        <label class="form-label">مبلغ شارژ (تومان)</label>
+        <div class="input-with-action">
+          <input type="number" id="chargeAmountInput" placeholder="مبلغ دلخواه را وارد کنید" oninput="highlightQuickAmount()">
+          <span style="font-size: 12px; color: var(--text-muted);">تومان</span>
+        </div>
+      </div>
+
+      <!-- شبکه دکمه‌های پرکاربرد شارژ شما -->
+      <div class="quick-amount-grid" id="customAmountGrid">
+        <div class="amount-btn" data-amt="10000" onclick="setChargeAmount(10000)">۱۰,۰۰۰</div>
+        <div class="amount-btn" data-amt="20000" onclick="setChargeAmount(20000)">۲۰,۰۰۰</div>
+        <div class="amount-btn" data-amt="50000" onclick="setChargeAmount(50000)">۵۰,۰۰۰</div>
+        <div class="amount-btn" data-amt="100000" onclick="setChargeAmount(100000)">۱۰۰,۰۰۰</div>
+        <div class="amount-btn" data-amt="200000" onclick="setChargeAmount(200000)">۲۰۰,۰۰۰</div>
+        <div class="amount-btn" data-amt="500000" onclick="setChargeAmount(500000)">۵۰۰,۰۰۰</div>
+        <div class="amount-btn" data-amt="1000000" onclick="setChargeAmount(1000000)">۱,۰۰۰,۰۰۰</div>
+        <div class="amount-btn" data-amt="2000000" onclick="setChargeAmount(2000000)">۲,۰۰۰,۰۰۰</div>
+        <div class="amount-btn" data-amt="5000000" onclick="setChargeAmount(5000000)">۵,۰۰۰,۰۰۰</div>
       </div>
     </div>
 
-    <!-- شبکه دکمه‌های پرکاربرد شارژ شما -->
-    <div class="quick-amount-grid">
-      <div class="amount-btn" onclick="setChargeAmount(10000)">۱۰,۰۰۰</div>
-      <div class="amount-btn" onclick="setChargeAmount(20000)">۲۰,۰۰۰</div>
-      <div class="amount-btn" onclick="setChargeAmount(50000)">۵۰,۰۰۰</div>
-      <div class="amount-btn" onclick="setChargeAmount(100000)">۱۰۰,۰۰۰</div>
-      <div class="amount-btn" onclick="setChargeAmount(200000)">۲۰۰,۰۰۰</div>
-      <div class="amount-btn" onclick="setChargeAmount(500000)">۵۰۰,۰۰۰</div>
-      <div class="amount-btn" onclick="setChargeAmount(1000000)">۱,۰۰۰,۰۰۰</div>
-      <div class="amount-btn" onclick="setChargeAmount(2000000)">۲,۰۰۰,۰۰۰</div>
-      <div class="amount-btn" onclick="setChargeAmount(5000000)">۵,۰۰۰,۰۰۰</div>
+    <!-- بخش بسته‌های پرداخت درون‌برنامه‌ای مایکت (فقط در اپ اندروید هنگام انتخاب مایکت) -->
+    <div id="myketPackagesArea" style="display:none">
+      <label class="form-label" style="margin-top:10px">مبلغ شارژ مایکت (تومان)</label>
+      <div class="quick-amount-grid" id="myketPackagesGrid"></div>
+      <div id="myketPkgNote" style="font-size:12px;color:var(--text-muted);text-align:center;margin-bottom:6px"></div>
     </div>
 
-    <div id="gatewayBox"></div>
-    <button class="submit-order-btn" style="width: 100%; justify-content: center; margin-top: 15px;" onclick="requestBankGateway()">
+    <button id="walletPayBtn" class="submit-order-btn" style="width: 100%; justify-content: center; margin-top: 15px;" onclick="requestBankGateway()">
       <i class="fa-solid fa-lock"></i>
-      <span>ادامه پرداخت</span>
+      <span id="walletPayBtnText">ادامه پرداخت</span>
+    </button>
+
+    <button id="mkRecoverBtn" class="mk-recover-link" style="display:none" onclick="mkRecoverPending(true)">
+      <i class="fa-solid fa-rotate"></i>
+      <span>بررسی و بازیابی خریدهای ناتمام مایکت</span>
     </button>
   </section>
 
@@ -1084,6 +1131,7 @@
   const API_URL = 'https://rosavibe.ir/rosa/api.php';
   const IS_APP = !!window.Capacitor; // داخل اپ اندروید true، روی سایت false
   const CURRENT_APP_VERSION = 6; // نسخه اپلیکیشن برای بررسی آپدیت
+  const CURRENT_APP_VERSION_NAME = '2.0.0';
 
   let currentUser = JSON.parse(localStorage.getItem('rosa_user') || 'null') || { name: '', balance: 0 };
   let TOKEN = localStorage.getItem('rosa_token') || '';
@@ -1146,7 +1194,11 @@
     loadServices();
     loadCategoryChips();
     loadHome();
-    if (IS_APP) checkForAppUpdate(false);
+    if (IS_APP) {
+      const vs = document.querySelector('#updateCard .w-sub');
+      if (vs) vs.innerText = 'نسخه فعلی: ' + CURRENT_APP_VERSION_NAME;
+      checkForAppUpdate(false);
+    }
     else { const u = document.getElementById('updateCard'); if (u) u.style.display = 'none'; }
     if (tgInit()) { /* ورود از تلگرام انجام می‌شود */ }
     else if (TOKEN) { document.getElementById('authView').classList.remove('open'); refreshMe(); }
@@ -1215,6 +1267,9 @@
     const fab = document.getElementById('navFab');
     if (fab) fab.classList.toggle('active', tabId === 'services');
 
+    if (tabId === 'wallet' && TOKEN) {
+      loadGateways();
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1532,47 +1587,160 @@
   // ۷. کیف پول و شارژ حساب
   function setChargeAmount(amt) {
     document.getElementById('chargeAmountInput').value = amt;
+    highlightQuickAmount();
+  }
+  function highlightQuickAmount() {
+    const val = parseInt(document.getElementById('chargeAmountInput').value) || 0;
+    document.querySelectorAll('#customAmountGrid .amount-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.getAttribute('data-amt')) === val);
+    });
   }
 
   let GATEWAYS = [], selGw = null, cardAmt = 0, REF_LINK = '';
+  let MK_CFG = null, MK_PACKAGES = [], selMkPkg = null, MK_INIT_DONE = false, MK_BUSY = false, MK_RECOVERED_ONCE = false;
+
+  function getMyketPlugin() {
+    return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MyketBilling) || null;
+  }
 
   async function loadGateways() {
     if (!TOKEN) { renderGateways(); return; }
-    const j = await api('get_gateways');
-    GATEWAYS = j.status === 'success' ? (j.data || []) : [];
-    try {
-      const d = await api('dp_info');
-      if (d.status === 'success' && d.enabled) GATEWAYS.push({ id: 'dp', type: 'digipay', title: 'پرداخت آنلاین (دیجی‌پی)', note: 'پرداخت امن و شارژ آنی کیف پول', logo_url: '', min_amount: d.min, max_amount: d.max });
-    } catch (e) {}
+    const inAppFlag = IS_APP ? 1 : 0;
+    let list = [];
+    let hideOthers = false;
+
+    // ۱. بررسی درگاه پرداخت درون‌برنامه‌ای مایکت (فقط داخل اپ اندروید)
+    MK_CFG = null;
+    MK_PACKAGES = [];
+    if (IS_APP) {
+      try {
+        const m = await api('mk_info');
+        if (m.status === 'success' && m.enabled && Array.isArray(m.packages) && m.packages.length > 0) {
+          MK_CFG = m;
+          MK_PACKAGES = m.packages;
+          hideOthers = !!m.hide_others;
+          list.push({
+            id: 'myket',
+            type: 'myket',
+            title: 'پرداخت مستقیم مایکت',
+            note: 'پرداخت امن درون‌برنامه‌ای و شارژ آنی کیف پول',
+            logo_url: '',
+            icon: 'fa-bag-shopping',
+            min_amount: 0,
+            max_amount: 0
+          });
+          if (!selMkPkg || !MK_PACKAGES.find(p => p.id == selMkPkg.id)) {
+            selMkPkg = MK_PACKAGES[0] || null;
+          }
+          if (!MK_RECOVERED_ONCE && getMyketPlugin()) {
+            MK_RECOVERED_ONCE = true;
+            setTimeout(() => mkRecoverPending(false), 600);
+          }
+        }
+      } catch (e) {}
+    }
+
+    // ۲. درگاه‌های کارت‌به‌کارت و دیجی‌پی (مگر اینکه مدیر مخفی‌سازی در اپ را روشن کرده باشد)
+    if (!hideOthers) {
+      try {
+        const j = await api('get_gateways', { in_app: inAppFlag });
+        if (j.status === 'success' && Array.isArray(j.data)) list = list.concat(j.data);
+      } catch (e) {}
+      try {
+        const d = await api('dp_info', { in_app: inAppFlag });
+        if (d.status === 'success' && d.enabled) {
+          list.push({ id: 'dp', type: 'digipay', title: 'پرداخت آنلاین (دیجی‌پی)', note: 'پرداخت امن و شارژ آنی کیف پول', logo_url: '', min_amount: d.min, max_amount: d.max });
+        }
+      } catch (e) {}
+    }
+
+    GATEWAYS = list;
     if (!selGw || !GATEWAYS.find(g => g.id == selGw.id)) selGw = GATEWAYS[0] || null;
     renderGateways();
   }
+
   function pickGateway(id) {
     selGw = GATEWAYS.find(g => g.id == id) || null;
     renderGateways();
   }
+
+  function pickMyketPackage(id) {
+    selMkPkg = MK_PACKAGES.find(p => p.id == id) || null;
+    renderWalletMode();
+  }
+
+  function renderWalletMode() {
+    const isMk = !!(selGw && selGw.type === 'myket');
+    const customArea = document.getElementById('customAmountArea');
+    const mkArea = document.getElementById('myketPackagesArea');
+    const recBtn = document.getElementById('mkRecoverBtn');
+    const btnText = document.getElementById('walletPayBtnText');
+
+    if (customArea) customArea.style.display = isMk ? 'none' : 'block';
+    if (mkArea) mkArea.style.display = isMk ? 'block' : 'none';
+    if (recBtn) recBtn.style.display = (isMk && getMyketPlugin()) ? 'flex' : 'none';
+
+    if (isMk) {
+      const grid = document.getElementById('myketPackagesGrid');
+      const note = document.getElementById('myketPkgNote');
+      if (grid) {
+        grid.innerHTML = MK_PACKAGES.map(p => {
+          const active = selMkPkg && selMkPkg.id == p.id;
+          const diff = Number(p.credit_amount) !== Number(p.price_amount);
+          return `<div class="amount-btn ${active ? 'active' : ''}" onclick="pickMyketPackage(${p.id})">
+            ${Number(p.price_amount).toLocaleString('fa-IR')}
+            ${diff ? `<span class="mk-sub-credit">شارژ ${Number(p.credit_amount).toLocaleString('fa-IR')} ت</span>` : ''}
+          </div>`;
+        }).join('');
+      }
+      if (note) {
+        note.innerText = selMkPkg
+          ? `مبلغ ${Number(selMkPkg.credit_amount).toLocaleString('fa-IR')} تومان بلافاصله پس از پرداخت به کیف پول اضافه می‌شود.`
+          : 'یک بسته شارژ انتخاب کنید.';
+      }
+      if (btnText) {
+        btnText.innerText = selMkPkg
+          ? `پرداخت ${Number(selMkPkg.price_amount).toLocaleString('fa-IR')} تومان با مایکت`
+          : 'ادامه پرداخت با مایکت';
+      }
+    } else {
+      if (btnText) btnText.innerText = 'ادامه پرداخت';
+    }
+  }
+
   function renderGateways() {
     const box = document.getElementById('gatewayBox');
     if (!box) return;
-    if (!TOKEN) { box.innerHTML = '<div style="font-size:13px;color:var(--text-muted);margin:14px 0">برای مشاهده‌ی روش‌های پرداخت، ابتدا وارد شوید.</div>'; return; }
-    if (!GATEWAYS.length) { box.innerHTML = '<div style="font-size:13px;color:var(--text-muted);margin:14px 0">در حال حاضر روش پرداخت فعالی وجود ندارد.</div>'; return; }
-    box.innerHTML = '<div class="form-label" style="margin:16px 0 8px">روش پرداخت</div>' + GATEWAYS.map(g => {
+    if (!TOKEN) {
+      box.innerHTML = '<div style="font-size:13px;color:var(--text-muted);margin:14px 0">برای مشاهده‌ی روش‌های پرداخت، ابتدا وارد شوید.</div>';
+      renderWalletMode();
+      return;
+    }
+    if (!GATEWAYS.length) {
+      box.innerHTML = '<div style="font-size:13px;color:var(--text-muted);margin:14px 0">در حال حاضر روش پرداخت فعالی وجود ندارد.</div>';
+      renderWalletMode();
+      return;
+    }
+    box.innerHTML = '<div class="form-label" style="margin:6px 0 8px">روش پرداخت</div>' + GATEWAYS.map(g => {
       const on = selGw && selGw.id == g.id;
+      const iconCls = g.icon || (g.type === 'digipay' ? 'fa-bolt' : 'fa-credit-card');
       const logo = g.logo_url
         ? `<img src="${esc(g.logo_url)}" alt="" style="width:44px;height:44px;border-radius:12px;object-fit:contain;background:#fff">`
-        : `<div style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-credit-card" style="font-size:20px"></i></div>`;
-      return `<div onclick="pickGateway('${g.id}')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;margin-bottom:10px;cursor:pointer;background:${on ? 'var(--primary)' : 'var(--bg-card)'};color:${on ? '#fff' : 'inherit'};border:1.5px solid ${on ? 'var(--primary)' : 'var(--border-color)'}">
+        : `<div style="width:44px;height:44px;border-radius:12px;background:${on ? 'rgba(255,255,255,0.2)' : 'var(--bg-card-soft)'};display:flex;align-items:center;justify-content:center"><i class="fa-solid ${iconCls}" style="font-size:20px;color:${on ? '#fff' : 'var(--primary)'}"></i></div>`;
+      return `<div onclick="pickGateway('${g.id}')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;margin-bottom:10px;cursor:pointer;background:${on ? 'var(--primary)' : 'var(--bg-card)'};color:${on ? '#fff' : 'inherit'};border:1.5px solid ${on ? 'var(--primary)' : 'var(--border-color)'};transition:all 0.18s ease">
         ${logo}
         <div style="flex:1"><div style="font-weight:800;font-size:14px">${esc(g.title)}</div><div style="font-size:12px;opacity:.85">${esc(g.note || '')}</div></div>
         <i class="fa-solid ${on ? 'fa-circle-check' : 'fa-circle'}"></i>
       </div>`;
     }).join('');
+    renderWalletMode();
   }
 
   // دکمه‌ی «ادامه پرداخت» کیف پول
   async function requestBankGateway() {
     if (needLogin()) return;
     if (!selGw) { showModal('روش پرداخت', 'یک روش پرداخت انتخاب کنید.', 'error'); return; }
+    if (selGw.type === 'myket') { startMyketPay(); return; }
     const amt = parseInt(document.getElementById('chargeAmountInput').value) || 0;
     const min = Number(selGw.min_amount), max = Number(selGw.max_amount);
     if (amt < min || (max > 0 && amt > max)) {
@@ -1581,6 +1749,119 @@
     }
     if (selGw.type === 'digipay') { startDigipay(amt); return; }
     openCardPage(amt);
+  }
+
+  /* ===== پرداخت درون‌برنامه‌ای مایکت (IAB) ===== */
+  function setWalletPayBusy(busy, label) {
+    MK_BUSY = busy;
+    const btn = document.getElementById('walletPayBtn');
+    const txt = document.getElementById('walletPayBtnText');
+    if (btn) { btn.disabled = busy; btn.style.opacity = busy ? 0.65 : 1; }
+    if (busy && txt && label) txt.innerText = label;
+    if (!busy) renderWalletMode();
+  }
+
+  async function mkEnsureInit() {
+    const plugin = getMyketPlugin();
+    if (!plugin) throw new Error('ماژول پرداخت مایکت در این نسخه از برنامه نصب نیست. لطفاً آخرین نسخه اپ را از مایکت نصب کنید.');
+    if (!MK_CFG || !MK_CFG.public_key) throw new Error('تنظیمات کلید عمومی مایکت روی سرور کامل نیست.');
+    if (MK_INIT_DONE) return plugin;
+    await plugin.init({ publicKey: MK_CFG.public_key });
+    MK_INIT_DONE = true;
+    return plugin;
+  }
+
+  async function mkFinalizePurchase(plugin, purchase, silent) {
+    const verify = await api('mk_verify', {
+      sku: purchase.sku,
+      purchase_token: purchase.token,
+      order_id: purchase.orderId || '',
+      payload: purchase.developerPayload || ''
+    });
+    if (verify.status === 'success') {
+      if (verify.new_balance !== undefined && verify.new_balance !== null) {
+        currentUser.balance = Number(verify.new_balance);
+        localStorage.setItem('rosa_user', JSON.stringify(currentUser));
+        updateUserUI();
+      } else {
+        refreshMe();
+      }
+      // مصرف کردن محصول در مایکت تا کاربر بتواند دوباره همین بسته را بخرد
+      try { await plugin.consume({ token: purchase.token, sku: purchase.sku }); } catch (e) {}
+      if (!silent) showModal('پرداخت موفق', verify.message || 'کیف پول شما با موفقیت شارژ شد.', 'success');
+      return { ok: true, alreadyPaid: !!verify.already_paid, amount: Number(verify.amount || 0) };
+    }
+    if (verify.should_consume) {
+      try { await plugin.consume({ token: purchase.token, sku: purchase.sku }); } catch (e) {}
+    }
+    if (!silent) showModal('خطا در تایید پرداخت', verify.message || 'تایید خرید با خطا مواجه شد.', 'error');
+    return { ok: false, message: verify.message };
+  }
+
+  async function mkRecoverPending(manual) {
+    if (!IS_APP || !TOKEN || !MK_CFG || !MK_CFG.enabled) return;
+    if (MK_BUSY && !manual) return;
+    const plugin = getMyketPlugin();
+    if (!plugin) return;
+    try {
+      await mkEnsureInit();
+      const inv = await plugin.queryPending();
+      const list = (inv && Array.isArray(inv.purchases)) ? inv.purchases : [];
+      if (!list.length) {
+        if (manual) showModal('بررسی خریدها', 'هیچ خرید ناتمامی در مایکت وجود ندارد.', 'info');
+        return;
+      }
+      let credited = 0;
+      for (const p of list) {
+        const res = await mkFinalizePurchase(plugin, p, true);
+        if (res.ok && !res.alreadyPaid) credited += res.amount;
+      }
+      if (credited > 0) {
+        showModal('شارژ بازیابی شد', `مبلغ ${credited.toLocaleString('fa-IR')} تومان از خرید ناتمام مایکت با موفقیت به کیف پول شما اضافه شد.`, 'success');
+      } else if (manual) {
+        showModal('بررسی انجام شد', 'خریدهای قبلی مایکت بررسی و همگام‌سازی شدند.', 'success');
+      }
+    } catch (e) {
+      if (manual) showModal('خطا', (e && e.message) ? e.message : 'اتصال به مایکت برقرار نشد.', 'error');
+    }
+  }
+
+  async function startMyketPay() {
+    if (MK_BUSY) return;
+    if (!selMkPkg) { showModal('انتخاب بسته', 'لطفاً یکی از مبالغ شارژ مایکت را انتخاب کنید.', 'error'); return; }
+    setWalletPayBusy(true, 'در حال اتصال به مایکت...');
+    let startedPayload = '';
+    try {
+      const plugin = await mkEnsureInit();
+      const st = await api('mk_start', { package_id: selMkPkg.id });
+      if (st.status !== 'success') {
+        showModal('خطا', st.message || 'شروع پرداخت ممکن نشد.', 'error');
+        return;
+      }
+      startedPayload = st.payload || '';
+      setWalletPayBusy(true, 'منتظر تایید در مایکت...');
+      const purchase = await plugin.purchase({ sku: st.sku, payload: startedPayload });
+      setWalletPayBusy(true, 'در حال تایید و شارژ کیف پول...');
+      await mkFinalizePurchase(plugin, purchase, false);
+    } catch (e) {
+      const code = (e && e.code) ? String(e.code) : '';
+      const msg = (e && e.message) ? String(e.message) : 'پرداخت انجام نشد.';
+      if (code === 'ALREADY_OWNED') {
+        setWalletPayBusy(false);
+        await mkRecoverPending(true);
+        return;
+      }
+      if (startedPayload) {
+        try { await api('mk_cancel', { payload: startedPayload, reason: msg }); } catch (_) {}
+      }
+      if (code === 'USER_CANCELED') {
+        showModal('انصراف از پرداخت', 'پرداخت در مایکت لغو شد.', 'info');
+      } else {
+        showModal('خطا در پرداخت مایکت', msg, 'error');
+      }
+    } finally {
+      setWalletPayBusy(false);
+    }
   }
 
   /* ===== پرداخت آنلاین دیجی‌پی ===== */
