@@ -47,7 +47,7 @@ jobs:
             exit 1
           fi
           npm install --no-save @capacitor/assets
-          npx capacitor-assets generate --android --iconBackgroundColor '#0000ff' --iconBackgroundColorDark '#0000ff'
+          npx capacitor-assets generate --android --iconBackgroundColor '#7c3aed' --iconBackgroundColorDark '#7c3aed'
           echo "ICON OK:"; ls android/app/src/main/res | grep mipmap
           sed -i "s/versionCode [0-9]*/versionCode $VERSION_CODE/; s/versionName \".*\"/versionName \"$VERSION_NAME\"/" android/app/build.gradle
           npx cap sync android
