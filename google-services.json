@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "901948091942",
+    "project_id": "rosepanel",
+    "storage_bucket": "rosepanel.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:901948091942:android:8b6aefb32e3cfe1ee180e7",
+        "android_client_info": {
+          "package_name": "ir.rosavibe.panel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCyCuHkSSGAWP1WpKnotBffnhb_f5zuEBY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
