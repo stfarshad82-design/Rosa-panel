@@ -7,12 +7,12 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Rose panel">
+  <meta name="apple-mobile-web-app-title" content="RosePanel">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#7c3aed" id="metaTheme">
-  <title>رز پنل | خدمات شبکه‌های اجتماعی</title>
-  <meta name="description" content="رزا وایب (رز پنل) | خرید استارز، پرمیوم، ممبر، ری‌اکشن، شماره مجازی و خدمات شبکه‌های اجتماعی با کیف پول و پشتیبانی سریع">
-  <meta name="keywords" content="رزا وایب، رز پنل، rosavibe، خرید استارز تلگرام، پرمیوم تلگرام، ممبر تلگرام، شماره مجازی">
+  <title>رُز پنل | خدمات شبکه‌های اجتماعی</title>
+  <meta name="description" content="رُز پنل (رُز پنل) | خرید استارز، پرمیوم، ممبر، ری‌اکشن، شماره مجازی و خدمات شبکه‌های اجتماعی با کیف پول و پشتیبانی سریع">
+  <meta name="keywords" content="رُز پنل، رُز پنل، rosavibe، خرید استارز تلگرام، پرمیوم تلگرام، ممبر تلگرام، شماره مجازی">
 
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -717,6 +717,388 @@
         box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
       }
     }
+  
+    /* ================= Rosa v5.5: Quick Grid Tiles, Loyalty, Maintenance, OTP ================= */
+    .maint-banner {
+      display: none; align-items: center; gap: 10px; margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(245,158,11,.15), rgba(239,68,68,.12));
+      border: 1.5px solid rgba(245,158,11,.45); color: var(--text-main);
+      padding: 11px 14px; border-radius: 16px; font-size: 12.5px; line-height: 1.7;
+    }
+    .maint-banner.show { display: flex; }
+
+    /* نوار پایین: نشانگر خوانده‌نشده روی آیکون رز گرام */
+    .nav-item { position: relative; }
+    .nav-badge {
+      position: absolute; top: 0px; left: 50%; margin-left: 8px;
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: #ef4444; color: #fff; font-size: 10px; font-weight: 900;
+      display: none; align-items: center; justify-content: center;
+      border: 2px solid var(--bg-card); box-shadow: 0 2px 6px rgba(239,68,68,.42);
+    }
+    .nav-badge.show { display: inline-flex; }
+
+    /* ستون مربع‌های دسترسی سریع زیر اسلایدر (۳ یا ۴ ستونه، بهینه موبایل و دسکتاپ) */
+    .qgrid { display: grid; gap: 10px; margin-bottom: 14px; }
+    .qgrid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .qgrid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .qgrid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .qtile {
+      background: var(--bg-card); border: 1.5px solid var(--border-color);
+      border-radius: 18px; padding: 11px 6px 10px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      gap: 7px; cursor: pointer; position: relative; box-shadow: var(--card-shadow);
+      transition: transform .15s, border-color .2s;
+    }
+    .qtile:active { transform: scale(.95); border-color: var(--primary); }
+    .qtile-ico {
+      width: 48px; height: 48px; border-radius: 15px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 20px; box-shadow: 0 6px 14px rgba(0,0,0,.14); flex-shrink: 0;
+    }
+    .qtile-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .qtile-title {
+      font-size: 11.2px; font-weight: 800; color: var(--text-main);
+      line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .qtile-sub { font-size: 9.8px; color: var(--text-muted); margin-top: -3px; }
+    .qtile-badge {
+      position: absolute; top: -6px; left: 6px;
+      background: linear-gradient(135deg,#ef4444,#ec4899); color: #fff;
+      font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(239,68,68,.35);
+    }
+    .partner-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg,#f59e0b,#d97706); color: #fff;
+      font-size: 10.5px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+      margin-top: 5px; box-shadow: 0 4px 10px rgba(245,158,11,.35);
+    }
+    .loyalty-hint {
+      display: none; align-items: center; gap: 8px; margin-top: 10px;
+      background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.35);
+      color: #059669; border-radius: 13px; padding: 9px 12px; font-size: 12px; font-weight: 800;
+    }
+    [data-theme="dark"] .loyalty-hint { color: #6ee7b7; }
+    .loyalty-hint.show { display: flex; }
+    .delivery-box {
+      background: var(--bg-card-soft); border: 1.5px dashed var(--primary);
+      border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 12px; line-height: 1.8;
+    }
+
+    .otp-panel {
+      background: var(--bg-card-soft); border: 1.5px solid var(--border-strong);
+      border-radius: 16px; padding: 13px; margin-bottom: 14px;
+    }
+    .otp-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .otp-code-inp {
+      flex: 1; direction: ltr; text-align: center; font-size: 18px; font-weight: 900;
+      letter-spacing: 6px; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid var(--border-strong); background: var(--bg-card); color: var(--text-main);
+      outline: none;
+    }
+    .otp-code-inp:focus { border-color: var(--primary); }
+    .otp-btn {
+      background: var(--primary); color: #fff; border: 0; border-radius: 12px;
+      padding: 10px 13px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      font-family: inherit;
+    }
+    .otp-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .otp-btn.ok { background: #10b981; }
+    .otp-status { font-size: 11.5px; margin-top: 7px; line-height: 1.7; color: var(--text-muted); }
+
+    /* ================= RosaGram Theme Variables (Light & Dark Synced!) ================= */
+    :root {
+      --rg-bg: #f4f3fa;
+      --rg-head: rgba(255, 255, 255, .95);
+      --rg-surface: #ffffff;
+      --rg-surface-2: #ede9fe;
+      --rg-text: #18122b;
+      --rg-muted: #6e6785;
+      --rg-border: #e5d9fb;
+      --rg-chat-bg: #ebe9f6;
+      --rg-in-bg: #ffffff;
+      --rg-in-text: #18122b;
+      --rg-pill-bg: rgba(255, 255, 255, .86);
+      --rg-pill-text: #4c1d95;
+      --rg-comp-bg: rgba(255, 255, 255, .96);
+      --rg-ico-bg: rgba(124, 58, 237, .09);
+      --rg-ico-color: #4c1d95;
+      --rg-quote-bg: rgba(124, 58, 237, .10);
+      --rg-row-hover: rgba(124, 58, 237, .06);
+    }
+    [data-theme="dark"] {
+      --rg-bg: #0e1621;
+      --rg-head: rgba(23, 33, 43, .95);
+      --rg-surface: #17212b;
+      --rg-surface-2: #242f3d;
+      --rg-text: #f5f7fa;
+      --rg-muted: #8c9bae;
+      --rg-border: rgba(255, 255, 255, .07);
+      --rg-chat-bg: #0e1621;
+      --rg-in-bg: #182533;
+      --rg-in-text: #f1f5f9;
+      --rg-pill-bg: rgba(24, 37, 51, .88);
+      --rg-pill-text: #cbd5e1;
+      --rg-comp-bg: rgba(23, 33, 43, .96);
+      --rg-ico-bg: rgba(255, 255, 255, .08);
+      --rg-ico-color: #e2e8f0;
+      --rg-quote-bg: rgba(0, 0, 0, .24);
+      --rg-row-hover: rgba(255, 255, 255, .04);
+    }
+
+    .tg-screen {
+      position: fixed; inset: 0; z-index: 125; display: none; flex-direction: column;
+      background: var(--rg-bg); color: var(--rg-text);
+      max-width: 520px; margin: 0 auto; overflow: hidden;
+    }
+    .tg-screen.open { display: flex; }
+    .tg-hub-head {
+      padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
+      background: var(--rg-head); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--rg-border);
+      display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;
+    }
+    .tg-hub-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tg-hub-title { font-size: 17px; font-weight: 900; color: var(--rg-text); display: flex; align-items: center; gap: 9px; }
+    .tg-hub-sub { font-size: 11px; color: var(--rg-muted); font-weight: 600; display: block; margin-top: 1px; }
+    .tg-ico-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 0;
+      background: var(--rg-ico-bg); color: var(--rg-ico-color);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 15px; flex-shrink: 0;
+    }
+    .tg-ico-btn:active { transform: scale(.93); }
+    .tg-search-wrap {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--rg-surface-2); border-radius: 999px; padding: 9px 14px;
+    }
+    .tg-search-wrap i { color: var(--rg-muted); font-size: 14px; }
+    .tg-search-wrap input {
+      flex: 1; background: transparent; border: 0; outline: 0;
+      color: var(--rg-text); font-size: 13.5px; font-family: inherit;
+    }
+    .tg-search-wrap input::placeholder { color: var(--rg-muted); }
+    .tg-hub-list { flex: 1; overflow-y: auto; padding: 4px 0 18px; }
+    .tg-row {
+      display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+      cursor: pointer; transition: background .15s;
+      border-bottom: 1px solid var(--rg-border); background: var(--rg-surface);
+    }
+    .tg-row:active, .tg-row:hover { background: var(--rg-row-hover); }
+    .tg-ava {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 20px; position: relative; overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,.18);
+    }
+    .tg-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tg-ava-sm { width: 40px; height: 40px; font-size: 16px; }
+    .tg-row-main { flex: 1; min-width: 0; }
+    .tg-row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .tg-row-name {
+      font-size: 14.5px; font-weight: 800; color: var(--rg-text);
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tg-verified { color: #3b9eff; font-size: 13px; flex-shrink: 0; }
+    .tg-pin-ico { color: var(--rg-muted); font-size: 11px; flex-shrink: 0; }
+    .tg-row-time {
+      font-size: 11px; color: var(--rg-muted); white-space: nowrap;
+      display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .tg-ticks { color: #3b9eff; font-size: 11px; }
+    .tg-row-bot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tg-row-prev {
+      font-size: 12.8px; color: var(--rg-muted); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; flex: 1;
+    }
+    .tg-unread-pill {
+      min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px;
+      background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tg-hub-note {
+      margin: 12px 14px 4px; padding: 10px 13px; border-radius: 14px;
+      background: var(--rg-surface-2); border: 1px solid var(--rg-border);
+      font-size: 11.8px; color: var(--rg-muted); line-height: 1.75; text-align: center;
+    }
+
+    /* Chat Room & Channel Screen (Theme-Aware + Custom Wallpaper Support) */
+    .tg-chat-screen {
+      z-index: 128;
+      background-color: var(--rg-chat-bg);
+      background-size: cover;
+      background-position: center;
+    }
+    .tg-chat-screen.bg-dots {
+      background-image:
+        radial-gradient(rgba(124,58,237,.14) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(59,130,246,.10) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+    .tg-chat-screen.bg-waves {
+      background-image: repeating-linear-gradient(135deg, rgba(124,58,237,.05) 0 12px, transparent 12px 24px);
+    }
+    .tg-chat-screen.bg-purple {
+      background-image: linear-gradient(160deg, rgba(124,58,237,.16), rgba(236,72,153,.10));
+    }
+    .tg-chat-screen.bg-clean { background-image: none; }
+
+    .tg-float-head {
+      padding: calc(10px + env(safe-area-inset-top)) 10px 8px; flex-shrink: 0; z-index: 5;
+    }
+    .tg-float-bar {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--rg-head); backdrop-filter: blur(14px);
+      border: 1px solid var(--rg-border); border-radius: 999px;
+      padding: 6px 10px; box-shadow: 0 6px 20px rgba(0,0,0,.14);
+    }
+    .tg-head-meta { flex: 1; min-width: 0; }
+    .tg-head-name {
+      font-size: 14px; font-weight: 800; color: var(--rg-text);
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tg-head-sub { font-size: 11px; color: var(--rg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tg-pin-bar {
+      display: none; align-items: center; gap: 9px; margin: 0 12px 6px;
+      padding: 8px 12px; border-radius: 14px; background: var(--rg-head);
+      border: 1px solid var(--rg-border); border-right: 3px solid #ec4899;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .tg-pin-bar.show { display: flex; }
+    .tg-feed {
+      flex: 1; overflow-y: auto; padding: 6px 12px 14px;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .tg-date-pill {
+      align-self: center; margin: 8px 0 4px; padding: 4px 12px; border-radius: 999px;
+      background: var(--rg-pill-bg); color: var(--rg-pill-text); font-size: 11.5px; font-weight: 800;
+      border: 1px solid var(--rg-border); backdrop-filter: blur(8px);
+    }
+    .tg-more-btn {
+      align-self: center; background: var(--rg-surface); color: var(--primary);
+      border: 1px solid var(--rg-border); border-radius: 999px;
+      padding: 6px 14px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      margin-bottom: 6px; font-family: inherit;
+    }
+    .tg-msg-row { display: flex; width: 100%; }
+    .tg-msg-row.out { justify-content: flex-start; }
+    .tg-msg-row.in { justify-content: flex-end; }
+    .tg-bubble {
+      max-width: 82%; border-radius: 18px; padding: 9px 12px 7px;
+      position: relative; line-height: 1.75; font-size: 13.5px; word-break: break-word;
+      box-shadow: 0 3px 10px rgba(0,0,0,.12);
+    }
+    .tg-msg-row.out .tg-bubble {
+      background: linear-gradient(135deg, #7c3aed, #4f46e5);
+      color: #fff; border-bottom-right-radius: 5px;
+    }
+    .tg-msg-row.in .tg-bubble {
+      background: var(--rg-in-bg); color: var(--rg-in-text);
+      border: 1px solid var(--rg-border); border-bottom-left-radius: 5px;
+    }
+    .tg-sender { font-size: 11.5px; font-weight: 800; color: var(--primary); margin-bottom: 3px; }
+    .tg-quote {
+      background: var(--rg-quote-bg); border-right: 3px solid var(--primary);
+      border-radius: 8px; padding: 5px 8px; margin-bottom: 6px; font-size: 11.5px;
+    }
+    .tg-msg-row.out .tg-quote { background: rgba(0,0,0,.22); border-right-color: #c4b5fd; }
+    .tg-quote b { display: block; font-size: 11px; }
+    .tg-quote span { opacity: .86; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tg-bubble-img {
+      width: 100%; max-width: 240px; max-height: 260px; object-fit: cover;
+      border-radius: 12px; display: block; margin-bottom: 6px; cursor: zoom-in;
+    }
+    .tg-ord-card {
+      background: rgba(124,58,237,.12); border: 1px solid rgba(124,58,237,.25);
+      border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; font-size: 12px;
+    }
+    .tg-msg-row.out .tg-ord-card { background: rgba(0,0,0,.22); border-color: rgba(255,255,255,.18); }
+    .tg-ord-card .oc-top { display: flex; justify-content: space-between; gap: 6px; font-weight: 800; margin-bottom: 3px; }
+    .tg-msg-txt { white-space: pre-wrap; }
+    .tg-msg-meta {
+      display: flex; align-items: center; justify-content: flex-end; gap: 5px;
+      margin-top: 4px; font-size: 10.5px; opacity: .78;
+    }
+    .tg-msg-meta .reply-mini {
+      background: none; border: 0; color: inherit; opacity: .75; cursor: pointer;
+      padding: 0 3px; font-size: 11px; margin-left: auto;
+    }
+
+    /* Channel Post Card */
+    .tg-ch-post {
+      background: var(--rg-in-bg); border: 1px solid var(--rg-border);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+      max-width: 96%; width: 100%; align-self: center;
+    }
+    .tg-ch-post img { width: 100%; max-height: 280px; object-fit: cover; display: block; cursor: zoom-in; }
+    .tg-ch-body { padding: 12px 14px 10px; }
+    .tg-ch-title { font-size: 14.5px; font-weight: 900; color: var(--rg-text); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .tg-ch-txt { font-size: 13.5px; line-height: 1.85; color: var(--rg-in-text); white-space: pre-wrap; word-break: break-word; }
+    .tg-ch-txt a { color: var(--primary); text-decoration: underline; }
+    .tg-ch-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--rg-border);
+      font-size: 11px; color: var(--rg-muted);
+    }
+    .tg-readonly-bar {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: var(--rg-head); border-top: 1px solid var(--rg-border);
+      text-align: center; font-size: 12.5px; color: var(--rg-muted); font-weight: 700; flex-shrink: 0;
+    }
+
+    /* Composer */
+    .tg-composer-wrap {
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: var(--rg-comp-bg); border-top: 1px solid var(--rg-border);
+      backdrop-filter: blur(12px); flex-shrink: 0;
+    }
+    .tg-reply-banner, .tg-attach-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--rg-surface-2); border: 1px solid var(--rg-border);
+      border-right: 3px solid var(--primary); border-radius: 12px;
+      padding: 7px 10px; margin-bottom: 7px; font-size: 12px; color: var(--rg-text);
+    }
+    .tg-reply-banner.show, .tg-attach-banner.show { display: flex; }
+    .tg-composer { display: flex; align-items: flex-end; gap: 8px; }
+    .tg-input-pill {
+      flex: 1; display: flex; align-items: flex-end; gap: 6px;
+      background: var(--rg-surface); border: 1.5px solid var(--rg-border);
+      border-radius: 24px; padding: 6px 10px;
+    }
+    .tg-input-pill textarea {
+      flex: 1; background: transparent; border: 0; outline: 0; resize: none;
+      color: var(--rg-text); font-size: 13.8px; line-height: 1.5; max-height: 110px;
+      padding: 4px 2px; font-family: inherit;
+    }
+    .tg-input-pill textarea::placeholder { color: var(--rg-muted); }
+    .tg-send-fab {
+      width: 46px; height: 46px; border-radius: 50%; border: 0; flex-shrink: 0;
+      background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 17px; cursor: pointer; box-shadow: 0 4px 14px rgba(124,58,237,.35);
+    }
+    .tg-send-fab:disabled { opacity: .55; cursor: not-allowed; }
+    .tg-lightbox {
+      position: fixed; inset: 0; z-index: 1200; background: rgba(0,0,0,.92);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .tg-lightbox.open { display: flex; }
+    .tg-lightbox img { max-width: 100%; max-height: 90vh; border-radius: 14px; }
+    .inapp-push-toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-140%);
+      z-index: 1300; width: calc(100% - 28px); max-width: 440px;
+      background: var(--bg-card); color: var(--text-main); border: 1.5px solid var(--primary);
+      border-radius: 18px; padding: 12px 14px; box-shadow: 0 12px 30px rgba(0,0,0,.3);
+      display: flex; align-items: center; gap: 11px; cursor: pointer;
+      transition: transform .28s ease;
+    }
+    .inapp-push-toast.show { transform: translateX(-50%) translateY(0); }
+
   </style>
 </head>
 <body data-theme="light">
@@ -727,10 +1109,10 @@
   <header class="app-header">
     <div class="user-profile-badge" onclick="switchTab('profile')">
       <div class="brand-logo-box" id="brandLogoBox">
-        <img src="/icon-192.png" alt="رز پنل" onerror="this.style.display='none';this.parentElement.innerText=(currentUser.name||'ر')[0]">
+        <img src="/icon-192.png" alt="رُز پنل" onerror="this.style.display='none';this.parentElement.innerText=(currentUser.name||'ر')[0]">
       </div>
       <div class="user-texts">
-        <span class="brand-title">رز پنل</span>
+        <span class="brand-title">رُز پنل</span>
         <span class="user-greeting" id="userName">خوش آمدید 👋</span>
       </div>
     </div>
@@ -745,6 +1127,10 @@
 
   <!-- ۲. تب خانه (خلوت، هدفمند و جذب‌کننده کاربر) -->
   <main class="tab-content active" id="tab-home">
+    <div class="maint-banner" id="maintBanner">
+      <i class="fa-solid fa-triangle-exclamation" style="color:#f59e0b;font-size:19px;flex-shrink:0"></i>
+      <div id="maintBannerText"></div>
+    </div>
     <div class="search-row">
       <div class="search-box">
         <i class="fa-solid fa-magnifying-glass text-muted"></i>
@@ -789,7 +1175,7 @@
     <!-- نوار اعتماد و آمار واقعی (Social Proof) -->
     <div class="trust-strip">
       <div class="trust-item"><i class="fa-solid fa-bolt"></i><b id="statOrders">شروع آنی</b><span>سفارش ثبت‌شده</span></div>
-      <div class="trust-item"><i class="fa-solid fa-users"></i><b id="statUsers">کاربران فعال</b><span>عضو رز پنل</span></div>
+      <div class="trust-item"><i class="fa-solid fa-users"></i><b id="statUsers">کاربران فعال</b><span>عضو رُز پنل</span></div>
       <div class="trust-item"><i class="fa-solid fa-shield-halved"></i><b>امن و قانونی</b><span>بدون نیاز به رمز</span></div>
     </div>
 
@@ -798,7 +1184,7 @@
     <div class="faq-box">
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>آیا برای ثبت سفارش نیاز به رمز اکانت هست؟</span><i class="fa-solid fa-chevron-down text-muted"></i></button>
-        <div class="faq-a">خیر؛ هیچ‌کدام از خدمات رز پنل نیازی به رمز عبور ندارند و فقط با لینک یا آیدی عمومی انجام می‌شوند.</div>
+        <div class="faq-a">خیر؛ هیچ‌کدام از خدمات رُز پنل نیازی به رمز عبور ندارند و فقط با لینک یا آیدی عمومی انجام می‌شوند.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')"><span>اگر سفارشی انجام نشود یا لغو شود چه می‌شود؟</span><i class="fa-solid fa-chevron-down text-muted"></i></button>
@@ -843,6 +1229,10 @@
 
   <!-- ۴. تب شماره مجازی -->
   <section class="tab-content" id="tab-virtual">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+      <button class="icon-btn" style="width:34px;height:34px" onclick="switchTab('home')"><i class="fa-solid fa-arrow-right"></i></button>
+      <span style="font-size:14.5px;font-weight:900">خرید شماره مجازی</span>
+    </div>
     <div class="vn-hero">
       <b><i class="fa-solid fa-sim-card"></i> شماره مجازی</b>
       <span>شماره‌ی موقت برای ثبت‌نام و دریافت کد تأیید تلگرام، واتساپ و سایر سرویس‌ها. کد به‌صورت خودکار همین‌جا نمایش داده می‌شود.</span>
@@ -883,7 +1273,7 @@
   <section class="tab-content" id="tab-profile">
     <div id="profileGuestBox" class="guest-card" style="display:none">
       <div class="brand-logo-box" style="width:58px;height:58px;border-radius:18px;margin:0 auto 12px;font-size:24px"><i class="fa-solid fa-user"></i></div>
-      <div style="font-weight:900;font-size:16px;margin-bottom:6px">به رز پنل خوش آمدید</div>
+      <div style="font-weight:900;font-size:16px;margin-bottom:6px">به رُز پنل خوش آمدید</div>
       <div style="font-size:12.5px;color:var(--text-muted);line-height:1.8;margin-bottom:14px">برای شارژ کیف پول، ثبت سفارش و پیگیری سوابق وارد حساب خود شوید.</div>
       <button class="submit-order-btn" style="width:100%;justify-content:center" onclick="openAuth('وارد حساب خود شوید یا در چند ثانیه ثبت‌نام کنید.')"><span>ورود / ثبت‌نام</span></button>
     </div>
@@ -899,6 +1289,7 @@
           <div style="text-align:left">
             <div style="font-size:13px;font-weight:800" id="profCardName">کاربر</div>
             <div style="font-size:11px;opacity:.82" dir="ltr" id="profCardUser">@user</div>
+            <div id="profPartnerBadge" style="display:none"></div>
           </div>
         </div>
         <div class="pw-actions">
@@ -1046,6 +1437,7 @@
         </div>
       </div>
 
+      <div class="loyalty-hint" id="purchaseLoyaltyHint"><i class="fa-solid fa-gift"></i><span id="purchaseLoyaltyText"></span></div>
       <div class="note-box" id="purchaseNoteBox">
         <i class="fa-solid fa-circle-info" style="font-size: 16px; color: var(--primary); margin-top: 2px;"></i>
         <div id="serviceNoteText">این سرویس با بالاترین کیفیت اجرا می‌شود.</div>
@@ -1071,10 +1463,11 @@
       <i class="fa-solid fa-house"></i><span>خانه</span>
     </div>
     <div class="nav-item" id="nav-services" onclick="switchTab('services')">
-      <i class="fa-solid fa-table-cells-large"></i><span>خدمات</span>
+      <i class="fa-solid fa-store"></i><span>فروشگاه</span>
     </div>
-    <div class="nav-item" id="nav-virtual" onclick="openVirtualTab()">
-      <i class="fa-solid fa-sim-card"></i><span>شماره مجازی</span>
+    <div class="nav-item" id="nav-rosagram" onclick="openSupportHub()">
+      <span class="nav-badge" id="navRgBadge"></span>
+      <i class="fa-solid fa-comments"></i><span>رز گرام</span>
     </div>
     <div class="nav-item" id="nav-favorites" onclick="switchTab('favorites')">
       <i class="fa-solid fa-heart"></i><span>علاقه‌مندی</span>
@@ -1094,7 +1487,7 @@
           <img class="sv-ava" id="svAva" alt="">
           <div>
             <div style="font-size:13.5px;font-weight:800" id="svTitle"></div>
-            <div style="font-size:11px;opacity:.78" id="svMeta">رز پنل</div>
+            <div style="font-size:11px;opacity:.78" id="svMeta">رُز پنل</div>
           </div>
         </div>
         <button class="sv-close" onclick="closeStoryViewer()"><i class="fa-solid fa-xmark"></i></button>
@@ -1115,13 +1508,24 @@
 
   <!-- ورود / ثبت‌نام (با گزینه فراموشی رمز عبور) -->
   <div class="purchase-view" id="authView" style="z-index:150">
-    <div class="view-header"><button class="icon-btn" onclick="closeAuth()"><i class="fa-solid fa-arrow-right"></i></button><div class="view-title">ورود به رز پنل</div><div style="width:38px"></div></div>
+    <div class="view-header"><button class="icon-btn" onclick="closeAuth()"><i class="fa-solid fa-arrow-right"></i></button><div class="view-title">ورود به رُز پنل</div><div style="width:38px"></div></div>
     <div class="view-content">
       <div id="authHint" style="background:var(--bg-card-soft);border:1px solid var(--border-color);border-radius:14px;padding:12px;font-size:12.5px;line-height:1.9;margin-bottom:16px;color:var(--text-muted)"></div>
       <div id="regBox" style="display:none">
         <div class="form-group"><label class="form-label">کد معرف (اختیاری)</label><div class="input-with-action"><input class="ltr-input" id="authRef" autocapitalize="characters" placeholder="مثلاً AB12CD"></div></div>
         <div class="form-group"><label class="form-label">نام</label><div class="input-with-action"><input id="authName" placeholder="نام شما"></div></div>
-        <div class="form-group"><label class="form-label">ایمیل (جیمیل)</label><div class="input-with-action"><input class="ltr-input" id="authEmail" type="email" placeholder="example@gmail.com"></div></div>
+        <div class="form-group"><label class="form-label">ایمیل (جیمیل)</label><div class="input-with-action"><input class="ltr-input" id="authEmail" type="email" placeholder="example@gmail.com" oninput="onRegEmailChange()"></div></div>
+        <div id="regOtpBox" class="otp-panel" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span style="font-size:12.5px;font-weight:800"><i class="fa-solid fa-envelope-circle-check" style="color:var(--primary)"></i> تایید ایمیل با کد ۶ رقمی</span>
+            <button type="button" class="otp-btn" id="regSendOtpBtn" onclick="sendRegOtp()">ارسال کد تایید</button>
+          </div>
+          <div class="otp-row" id="regOtpInputRow" style="display:none">
+            <input class="otp-code-inp" id="regOtpCode" maxlength="6" inputmode="numeric" placeholder="------" oninput="this.value=normDigits(this.value).slice(0,6)">
+            <button type="button" class="otp-btn ok" id="regVerifyOtpBtn" onclick="verifyRegOtp()">تایید کد</button>
+          </div>
+          <div class="otp-status" id="regOtpStatus">پس از وارد کردن ایمیل، روی «ارسال کد تایید» بزنید تا کد به ایمیل شما ارسال شود.</div>
+        </div>
       </div>
       <div class="form-group"><label class="form-label">نام کاربری یا ایمیل</label><div class="input-with-action"><input class="ltr-input" id="authUser" autocapitalize="none" placeholder="username"></div></div>
       <div class="form-group"><label class="form-label">رمز عبور</label><div class="input-with-action"><input class="ltr-input" id="authPass" type="password" placeholder="حداقل ۶ کاراکتر"><button type="button" class="eye-btn" onclick="togglePassEye('authPass', this)"><i class="fa-regular fa-eye"></i></button></div></div>
@@ -1135,7 +1539,7 @@
   </div>
 
   <!-- صفحات زیرمجموعه (سفارش‌ها / پشتیبانی / سوابق / دعوت) -->
-  <div class="purchase-view" id="subView">
+  <div class="purchase-view" id="subView" style="z-index:115">
     <div class="view-header">
       <button class="icon-btn" onclick="closeSub()"><i class="fa-solid fa-arrow-right"></i></button>
       <div class="view-title" id="subTitle"></div><div style="width:38px"></div>
@@ -1144,7 +1548,7 @@
   </div>
 
   <!-- صفحه کارت به کارت -->
-  <div class="purchase-view" id="cardView">
+  <div class="purchase-view" id="cardView" style="z-index:120">
     <div class="view-header">
       <button class="icon-btn" onclick="closeCard()"><i class="fa-solid fa-arrow-right"></i></button>
       <div class="view-title">پرداخت کارت به کارت</div><div style="width:38px"></div>
@@ -1180,7 +1584,7 @@
     <div class="view-content">
       <div style="text-align:center;margin:10px 0 20px">
         <div style="font-size:15px;font-weight:800;margin-bottom:8px">سلام <span id="tgName"></span></div>
-        <div style="font-size:13px;line-height:1.9;color:var(--text-muted)">برای استفاده از رز پنل در تلگرام، یکی از دو گزینه‌ی زیر را انتخاب کن.</div>
+        <div style="font-size:13px;line-height:1.9;color:var(--text-muted)">برای استفاده از رُز پنل در تلگرام، یکی از دو گزینه‌ی زیر را انتخاب کن.</div>
       </div>
       <div id="tgChoice">
         <button class="submit-order-btn" style="width:100%;justify-content:center;margin-bottom:12px" onclick="tgCreate()"><span>ساخت حساب جدید</span></button>
@@ -1297,8 +1701,8 @@
         <!-- حالت نبود درگاه فعال در وب (مخفی کردن فرم مبلغ و راهنمایی به اپ مایکت) -->
         <div id="noGatewayCard" class="guest-card" style="display:none;margin-top:8px">
           <i class="fa-solid fa-mobile-screen-button" style="font-size:32px;color:var(--primary);margin-bottom:10px"></i>
-          <div style="font-weight:900;font-size:15px;margin-bottom:6px">شارژ سریع داخل اپلیکیشن رز پنل</div>
-          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;margin-bottom:14px">در حال حاضر شارژ کیف پول از طریق درگاه امن مایکت داخل اپلیکیشن اندروید رز پنل فعال است.</div>
+          <div style="font-weight:900;font-size:15px;margin-bottom:6px">شارژ سریع داخل اپلیکیشن رُز پنل</div>
+          <div style="font-size:12.5px;color:var(--text-muted);line-height:1.85;margin-bottom:14px">در حال حاضر شارژ کیف پول از طریق درگاه امن مایکت داخل اپلیکیشن اندروید رُز پنل فعال است.</div>
           <button class="submit-order-btn" style="width:100%;justify-content:center" onclick="openTickets('درخواست شارژ کیف پول از سایت')"><span>تماس با پشتیبانی / شارژ دستی</span></button>
         </div>
 
@@ -1481,6 +1885,179 @@
   <div id="exitToast">برای خروج یک بار دیگر دکمه بازگشت را بزنید</div>
 
   <!-- مودال پیام اختصاصی -->
+
+  <!-- بازیابی رمز عبور با کد تایید ایمیل (نسخه ۵) -->
+  <div class="purchase-view" id="forgotView" style="z-index:155">
+    <div class="view-header">
+      <button class="icon-btn" onclick="closeForgotView()"><i class="fa-solid fa-arrow-right"></i></button>
+      <div class="view-title">بازیابی رمز عبور</div>
+      <div style="width:38px"></div>
+    </div>
+    <div class="view-content">
+      <div id="fpNoSmtpBox" style="display:none;background:var(--bg-card-soft);border:1px solid var(--border-color);border-radius:16px;padding:16px;font-size:13px;line-height:1.95;color:var(--text-muted)">
+        سیستم ارسال ایمیل خودکار در حال حاضر غیرفعال است. برای بازیابی رمز عبور، از طریق پشتیبانی نام کاربری یا ایمیل خود را ارسال کنید تا رمز جدید فوراً برای شما تنظیم شود.
+      </div>
+      <div id="fpFormBox">
+        <div style="background:var(--bg-card-soft);border:1px solid var(--border-color);border-radius:14px;padding:12px;font-size:12.5px;line-height:1.9;margin-bottom:16px;color:var(--text-muted)">
+          ایمیل ثبت‌شده در حساب خود را وارد کنید تا کد ۶ رقمی بازیابی برایتان ارسال شود (پوشه Spam را هم بررسی کنید).
+        </div>
+        <div class="form-group">
+          <label class="form-label">ایمیل حساب کاربری</label>
+          <div class="input-with-action">
+            <input class="ltr-input" id="fpEmail" type="email" placeholder="example@gmail.com">
+          </div>
+        </div>
+        <button class="submit-order-btn" id="fpSendBtn" style="width:100%;justify-content:center;margin-bottom:14px" onclick="sendResetOtp()">
+          <i class="fa-solid fa-paper-plane"></i><span>ارسال کد بازیابی</span>
+        </button>
+
+        <div id="fpStep2" style="display:none">
+          <div class="form-group">
+            <label class="form-label">کد تایید ۶ رقمی ایمیل</label>
+            <input class="otp-code-inp" style="width:100%" id="fpCode" maxlength="6" inputmode="numeric" placeholder="------" oninput="this.value=normDigits(this.value).slice(0,6)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">رمز عبور جدید</label>
+            <div class="input-with-action">
+              <input class="ltr-input" id="fpNewPass" type="password" placeholder="حداقل ۶ کاراکتر">
+              <button type="button" class="eye-btn" onclick="togglePassEye('fpNewPass', this)"><i class="fa-regular fa-eye"></i></button>
+            </div>
+          </div>
+          <button class="submit-order-btn" id="fpResetBtn" style="width:100%;justify-content:center;background:#10b981" onclick="submitResetPass()">
+            <i class="fa-solid fa-key"></i><span>تغییر رمز عبور</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= پشتیبانی تلگرامی نسخه ۵: لیست گفتگوها (۱ کانال + ۴ پشتیبانی) ================= -->
+  <div class="tg-screen" id="tgHubView">
+    <div class="tg-hub-head">
+      <div class="tg-hub-top">
+        <div class="tg-hub-title">
+          <button class="tg-ico-btn" onclick="closeSupportHub()" aria-label="بازگشت"><i class="fa-solid fa-arrow-right"></i></button>
+          <div><span>رز گرام</span><span class="tg-hub-sub">پشتیبانی و کانال اطلاع‌رسانی</span></div>
+        </div>
+        <button class="tg-ico-btn" onclick="loadSupportHub(true)" title="بروزرسانی"><i class="fa-solid fa-rotate"></i></button>
+      </div>
+      <div class="tg-search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="tgHubSearch" placeholder="جستجوی گفتگوها و پیام‌ها..." oninput="onTgHubSearch(this.value)">
+      </div>
+    </div>
+    <div class="tg-hub-list" id="tgHubList"></div>
+  </div>
+
+  <!-- ================= صفحه چت تلگرامی با دپارتمان پشتیبانی ================= -->
+  <div class="tg-screen tg-chat-screen bg-dots" id="tgChatView">
+    <div class="tg-float-head">
+      <div class="tg-float-bar">
+        <button class="tg-ico-btn" onclick="closeTgChat()" aria-label="بازگشت"><i class="fa-solid fa-arrow-right"></i></button>
+        <div class="tg-ava tg-ava-sm" id="tgChatAva"><i class="fa-solid fa-headset"></i></div>
+        <div class="tg-head-meta">
+          <div class="tg-head-name"><span id="tgChatTitle">پشتیبانی</span><i class="fa-solid fa-circle-check tg-verified"></i></div>
+          <div class="tg-head-sub" id="tgChatSub">پاسخگویی سریع • حفظ پیام تا ۱۴ روز</div>
+        </div>
+        <button class="tg-ico-btn" onclick="openTgOrderPicker()" title="پیوست کارت سفارش"><i class="fa-solid fa-box-open"></i></button>
+      </div>
+    </div>
+    <div class="tg-feed" id="tgChatFeed"></div>
+    <div class="tg-composer-wrap">
+      <div class="tg-reply-banner" id="tgReplyBanner">
+        <div style="min-width:0;flex:1">
+          <div style="font-size:11px;font-weight:800;color:#60a5fa" id="tgReplyName">پاسخ به پیام</div>
+          <div style="font-size:11.5px;color:var(--rg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="tgReplyText"></div>
+        </div>
+        <button class="tg-ico-btn" style="width:28px;height:28px;font-size:12px" onclick="clearTgReply()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="tg-attach-banner" id="tgAttachBanner">
+        <div id="tgAttachPreview" style="display:flex;align-items:center;gap:8px;min-width:0;flex:1"></div>
+        <button class="tg-ico-btn" style="width:28px;height:28px;font-size:12px" onclick="clearTgAttachments()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="tg-composer">
+        <div class="tg-input-pill">
+          <button type="button" class="tg-ico-btn" style="width:34px;height:34px;background:transparent" onclick="document.getElementById('tgImgFile').click()" title="ارسال تصویر">
+            <i class="fa-solid fa-paperclip"></i>
+          </button>
+          <input type="file" id="tgImgFile" accept="image/*" style="display:none" onchange="onTgPickImage(this)">
+          <textarea id="tgChatInput" rows="1" placeholder="پیام..." oninput="autoGrowTgInput(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendTgMessage();}"></textarea>
+        </div>
+        <button type="button" class="tg-send-fab" id="tgSendBtn" onclick="sendTgMessage()" aria-label="ارسال">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= صفحه کانال اطلاع‌رسانی و پست (فقط‌خواندنی) ================= -->
+  <div class="tg-screen tg-chat-screen bg-dots" id="tgChannelView">
+    <div class="tg-float-head">
+      <div class="tg-float-bar">
+        <button class="tg-ico-btn" onclick="closeTgChannel()" aria-label="بازگشت"><i class="fa-solid fa-arrow-right"></i></button>
+        <div class="tg-ava tg-ava-sm" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="tg-head-meta">
+          <div class="tg-head-name"><span>کانال اطلاع‌رسانی رز پنل</span><i class="fa-solid fa-circle-check tg-verified"></i></div>
+          <div class="tg-head-sub" id="tgChannelSub">اخبار، تخفیف‌ها و اطلاعیه‌های رسمی</div>
+        </div>
+        <button class="tg-ico-btn" onclick="loadTgChannel(false)" title="بروزرسانی"><i class="fa-solid fa-rotate"></i></button>
+      </div>
+    </div>
+    <div class="tg-pin-bar" id="tgChPinBar" onclick="scrollToPinnedPost()">
+      <i class="fa-solid fa-thumbtack" style="color:#ec4899;font-size:13px"></i>
+      <div style="min-width:0;flex:1">
+        <div style="font-size:11px;font-weight:800;color:#f472b6">پیام سنجاق‌شده</div>
+        <div style="font-size:12px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="tgChPinText" style="color:var(--rg-text)"></div>
+      </div>
+    </div>
+    <div class="tg-feed" id="tgChannelFeed"></div>
+    <div class="tg-readonly-bar"><i class="fa-solid fa-bullhorn" style="color:#ec4899"></i> کانال رسمی اطلاع‌رسانی رز پنل (فقط‌خواندنی)</div>
+  </div>
+
+  <!-- مودال انتخاب سفارش برای پیوست در چت پشتیبانی -->
+  <div class="modal-overlay" id="tgOrderPicker" style="z-index:1160" onclick="if(event.target===this)closeTgOrderPicker()">
+    <div class="modal-card" style="max-width:400px;text-align:right;max-height:78vh;overflow-y:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b style="font-size:14.5px"><i class="fa-solid fa-box-open" style="color:var(--primary)"></i> انتخاب سفارش برای پیوست</b>
+        <button class="icon-btn" style="width:32px;height:32px" onclick="closeTgOrderPicker()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="tgOrderPickerList" style="font-size:12.5px;color:var(--text-muted)">در حال دریافت سفارش‌ها...</div>
+    </div>
+  </div>
+
+  <!-- نمایشگر تمام‌صفحه عکس (Lightbox) -->
+  <div class="tg-lightbox" id="tgLightbox" onclick="closeTgLightbox()">
+    <img id="tgLightboxImg" alt="">
+  </div>
+
+  <!-- بنر اعلان درون‌برنامه‌ای (هنگام دریافت پوش نوتیفیکیشن) -->
+  <div class="inapp-push-toast" id="inappPushToast" onclick="onInappPushClick()">
+    <div class="tg-ava tg-ava-sm" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)"><i class="fa-solid fa-bell"></i></div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:13px;font-weight:800;color:#fff" id="inappPushTitle"></div>
+      <div style="font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="inappPushBody"></div>
+    </div>
+  </div>
+
+
+  <!-- مودال هوشمند درخواست امتیاز در مایکت (فقط بعد از سفارش تکمیل‌شده) -->
+  <div class="modal-overlay" id="myketReviewModal" style="z-index:1170">
+    <div class="modal-card">
+      <div style="font-size:42px;color:#f59e0b;margin-bottom:8px">⭐⭐⭐⭐⭐</div>
+      <div style="font-size:16px;font-weight:900;margin-bottom:6px">از رُز پنل راضی بودید؟</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.85;margin-bottom:16px">
+        سفارش شما با موفقیت تکمیل شد! با ثبت امتیاز ۵ ستاره و نظر کوتاه در مایکت، به رشد رُز پنل و ارائه خدمات سریع‌تر کمک بزرگی می‌کنید 🌹
+      </div>
+      <button class="submit-order-btn" style="width:100%;justify-content:center;background:linear-gradient(135deg,#f59e0b,#d97706)" onclick="goMyketReview()">
+        <i class="fa-solid fa-star"></i><span>ثبت امتیاز در مایکت</span>
+      </button>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn-mini" style="flex:1;justify-content:center;padding:9px" onclick="dismissMyketReview(false)">بعداً یادآوری کن</button>
+        <button class="btn-mini" style="flex:1;justify-content:center;padding:9px;color:var(--text-muted)" onclick="dismissMyketReview(true)">دیگه نشون نده</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-overlay" id="appAlert">
     <div class="modal-card">
       <div id="modalIcon" style="font-size: 40px; margin-bottom: 12px; color: var(--primary);"><i class="fa-solid fa-circle-check"></i></div>
@@ -1540,12 +2117,16 @@
     return true;
   }
   function openForgotPass() {
-    showModal(
-      'بازیابی رمز عبور',
-      'اگر رمز عبور خود را فراموش کرده‌اید، از طریق پشتیبانی نام کاربری یا ایمیل خود را ارسال کنید تا رمز جدید فوراً برای شما تنظیم شود.\n\nپشتیبانی سریع رزا پنل همیشه آماده کمک است.',
-      'info'
-    );
+    const canSmtp = !!(window.ROSA_CONFIG && window.ROSA_CONFIG.smtp_enabled);
+    document.getElementById('fpNoSmtpBox').style.display = canSmtp ? 'none' : 'block';
+    document.getElementById('fpFormBox').style.display = canSmtp ? 'block' : 'none';
+    document.getElementById('fpStep2').style.display = 'none';
+    const curInp = (document.getElementById('authUser')?.value || '').trim();
+    if (curInp.includes('@')) document.getElementById('fpEmail').value = curInp;
+    if (!document.getElementById('forgotView').classList.contains('open')) pushNavState();
+    document.getElementById('forgotView').classList.add('open');
   }
+  function closeForgotView() { document.getElementById('forgotView').classList.remove('open'); }
   function askConfirm(text, yesText, onYes, color) {
     document.getElementById('confirmText').innerText = text;
     document.getElementById('confirmYes').innerText = yesText;
@@ -1597,11 +2178,38 @@
     else if (TOKEN) { document.getElementById('authView').classList.remove('open'); refreshMe(); }
   });
 
+  window.ROSA_CONFIG = { smtp_enabled: false, otp_register_required: false, fcm_enabled: false, maintenance_mode: false, maintenance_msg: '' };
   async function loadPublicStats() {
     try {
       const r = await fetch(`${API_URL}?action=public_stats`);
       const j = await r.json();
       if (j.status !== 'success') return;
+      window.ROSA_CONFIG = {
+        smtp_enabled: !!j.smtp_enabled,
+        otp_register_required: !!j.otp_register_required,
+        fcm_enabled: !!j.fcm_enabled,
+        maintenance_mode: !!j.maintenance_mode,
+        maintenance_msg: j.maintenance_msg || '',
+        cashback_enabled: !!j.cashback_enabled,
+        cashback_percent: Number(j.cashback_percent || 0),
+        cashback_min_order: Number(j.cashback_min_order || 0),
+        cashback_for_partners: !!j.cashback_for_partners,
+        partner_enabled: !!j.partner_enabled,
+        partner_default_discount: Number(j.partner_default_discount || 0),
+        partner_auto_threshold: Number(j.partner_auto_threshold || 0),
+        myket_review_enabled: j.myket_review_enabled !== false,
+        myket_review_url: j.myket_review_url || 'myket://comment?id=ir.rosavibe.panel'
+      };
+      maybePromptMyketReview();
+      const mb = document.getElementById('maintBanner');
+      if (mb) {
+        if (j.maintenance_mode) {
+          document.getElementById('maintBannerText').innerText = j.maintenance_msg || 'رز پنل در حال به‌روزرسانی است.';
+          mb.classList.add('show');
+        } else mb.classList.remove('show');
+      }
+      const ob = document.getElementById('regOtpBox');
+      if (ob) ob.style.display = j.otp_register_required ? 'block' : 'none';
       if (j.orders > 0) document.getElementById('statOrders').innerText = '+' + Number(j.orders).toLocaleString('fa-IR');
       if (j.users > 0) document.getElementById('statUsers').innerText = '+' + Number(j.users).toLocaleString('fa-IR');
       if (!TOKEN && j.signup_bonus > 0) {
@@ -1635,23 +2243,30 @@
 
   // برگرداندن true یعنی یک صفحه/پنجره بسته شد و نباید از برنامه خارج شد
   function handleAppBack() {
+    if (document.getElementById('tgLightbox')?.classList.contains('open')) { closeTgLightbox(); return true; }
     if (document.getElementById('storyViewer').classList.contains('open')) { closeStoryViewer(); return true; }
-    if (document.getElementById('filterSheet').classList.contains('open')) { closeFilterSheet(); return true; }
+    if (document.getElementById('appAlert').classList.contains('active')) { closeModal(); return true; }
+    if (document.getElementById('myketReviewModal')?.classList.contains('active')) { document.getElementById('myketReviewModal').classList.remove('active'); return true; }
+    if (document.getElementById('tgOrderPicker')?.classList.contains('active')) { closeTgOrderPicker(); return true; }
+    if (document.getElementById('forgotView')?.classList.contains('open')) { closeForgotView(); return true; }
+    if (document.getElementById('tgChatView')?.classList.contains('open')) { closeTgChat(); return true; }
+    if (document.getElementById('tgChannelView')?.classList.contains('open')) { closeTgChannel(); return true; }
+    if (document.getElementById('tgHubView')?.classList.contains('open')) { closeSupportHub(); return true; }
+    if (document.getElementById('confirmBox').style.display === 'flex') { closeConfirm(); return true; }
+    if (document.getElementById('dpPhone').style.display === 'flex') { dpPhoneClose(); return true; }
     if (document.getElementById('assignFolderModal').classList.contains('active')) { document.getElementById('assignFolderModal').classList.remove('active'); return true; }
     if (document.getElementById('folderModal').classList.contains('active')) { document.getElementById('folderModal').classList.remove('active'); return true; }
     if (document.getElementById('upsellModal').classList.contains('active')) { document.getElementById('upsellModal').classList.remove('active'); return true; }
-    if (document.getElementById('walletView').classList.contains('open')) { closeWalletView(); return true; }
-    if (document.getElementById('packageView').classList.contains('open')) { closePackageView(); return true; }
     if (document.getElementById('lowBalModal').classList.contains('active')) { document.getElementById('lowBalModal').classList.remove('active'); return true; }
-    if (document.getElementById('appAlert').classList.contains('active')) { closeModal(); return true; }
-    if (document.getElementById('confirmBox').style.display === 'flex') { closeConfirm(); return true; }
-    if (document.getElementById('dpPhone').style.display === 'flex') { dpPhoneClose(); return true; }
-    if (document.getElementById('vnOrderView').classList.contains('open')) { closeVnOrder(); return true; }
-    if (document.getElementById('vnCountryView').classList.contains('open')) { closeVnCountry(); return true; }
+    if (document.getElementById('filterSheet').classList.contains('open')) { closeFilterSheet(); return true; }
+    if (document.getElementById('authView').classList.contains('open')) { closeAuth(); return true; }
     if (document.getElementById('cardView').classList.contains('open')) { closeCard(); return true; }
     if (document.getElementById('subView').classList.contains('open')) { closeSub(); return true; }
+    if (document.getElementById('vnOrderView').classList.contains('open')) { closeVnOrder(); return true; }
+    if (document.getElementById('walletView').classList.contains('open')) { closeWalletView(); return true; }
+    if (document.getElementById('packageView').classList.contains('open')) { closePackageView(); return true; }
+    if (document.getElementById('vnCountryView').classList.contains('open')) { closeVnCountry(); return true; }
     if (document.getElementById('purchaseView').classList.contains('open')) { closePurchaseView(); return true; }
-    if (document.getElementById('authView').classList.contains('open')) { closeAuth(); return true; }
     if (activeTab !== 'home') { switchTab('home', true); return true; }
     return false;
   }
@@ -1690,9 +2305,15 @@
     const bs = document.getElementById('homeBonusStrip'); if (bs) bs.style.display = 'none';
     loadGateways();
     updateUserUI();
+    refreshSupportUnread();
+    startSupportBadgePoller();
+    initPushNotifications();
+    maybePromptMyketReview();
   }
   function authMode(m) {
     document.getElementById('regBox').style.display = m === 'reg' ? 'block' : 'none';
+    const ob = document.getElementById('regOtpBox');
+    if (ob) ob.style.display = (m === 'reg' && window.ROSA_CONFIG?.otp_register_required) ? 'block' : 'none';
     document.getElementById('loginBtn').style.display = m === 'reg' ? 'none' : 'flex';
     document.getElementById('regBtn').style.display = m === 'reg' ? 'flex' : 'none';
     document.getElementById('forgotWrap').style.display = m === 'reg' ? 'none' : 'block';
@@ -1707,7 +2328,13 @@
     const v = id => document.getElementById(id).value.trim();
     try {
       const j = isReg
-        ? await api('register', { username: v('authUser'), email: v('authEmail'), name: v('authName'), password: document.getElementById('authPass').value, ref_code: (v('authRef') || localStorage.getItem('rosa_ref') || '').toUpperCase() })
+        ? await api('register', {
+            username: v('authUser'), email: v('authEmail'), name: v('authName'),
+            password: document.getElementById('authPass').value,
+            ref_code: (v('authRef') || localStorage.getItem('rosa_ref') || '').toUpperCase(),
+            otp_token: REG_OTP_TOKEN || '',
+            otp_code: normDigits(document.getElementById('regOtpCode')?.value || '')
+          })
         : await api('login', { identifier: v('authUser'), password: document.getElementById('authPass').value });
       if (j.status === 'success') {
         setSession(j.token, j.user);
@@ -1826,7 +2453,7 @@
     document.getElementById('svImg').src = s.image_url;
     document.getElementById('svAva').src = s.image_url;
     document.getElementById('svTitle').innerText = s.title;
-    document.getElementById('svMeta').innerText = 'رز پنل • ' + (s.views + 1).toLocaleString('fa-IR') + ' بازدید';
+    document.getElementById('svMeta').innerText = 'رُز پنل • ' + (s.views + 1).toLocaleString('fa-IR') + ' بازدید';
     const cap = document.getElementById('svCaption');
     if (s.caption) { cap.innerText = s.caption; cap.style.display = 'block'; } else cap.style.display = 'none';
     const cta = document.getElementById('svCta');
@@ -2365,6 +2992,8 @@
     rubika_channel: ['لینک یا آیدی کانال/پیج روبیکا', 'https://rubika.ir/... یا @id', '* کانال یا پیج روبیکا باید عمومی باشد.'],
     tiktok_post: ['لینک ویدیو تیک‌تاک', 'https://tiktok.com/@user/video/...', '* لینک ویدیوی عمومی تیک‌تاک را وارد کنید.'],
     tiktok_profile: ['لینک یا آیدی پیج تیک‌تاک', '@username یا لینک پیج', '* پیج تیک‌تاک باید عمومی باشد.'],
+    no_link: ['توضیحات دلخواه (اختیاری — بدون نیاز به لینک)', 'در صورت نیاز یادداشت بنویسید یا خالی بگذارید', '* این محصول دیجیتال بدون نیاز به لینک ثبت می‌شود و اطلاعات تحویل در «سفارش‌های من» قرار می‌گیرد.'],
+    email_delivery: ['ایمیل یا مشخصات جهت تحویل اشتراک', 'example@gmail.com یا آیدی شما', '* ایمیل یا مشخصات اکانتی که اشتراک باید روی آن فعال شود را دقیق وارد کنید.'],
     general: ['لینک یا آیدی مقصد', 'لینک یا آیدی را وارد کنید', '* لطفاً اطلاعات مقصد را با دقت وارد کنید.']
   };
 
@@ -2428,15 +3057,40 @@
   function updateTotal(val) {
     if (!selectedService) return;
     const sub = Math.ceil(Number(selectedService.price_per_unit) * Number(val || 0));
+    const pPct = (currentUser && currentUser.is_partner && Number(currentUser.partner_discount) > 0) ? Number(currentUser.partner_discount) : 0;
+    const pDisc = pPct > 0 ? Math.floor(sub * (pPct / 100)) : 0;
+    const afterPartner = Math.max(0, sub - pDisc);
     const oldEl = document.getElementById('oldOrderPrice');
-    if (APPLIED_COUPON && APPLIED_COUPON.subtotal === sub) {
+    let finalAmt = afterPartner;
+
+    if (APPLIED_COUPON && (APPLIED_COUPON.subtotal === sub || APPLIED_COUPON.subtotal === afterPartner)) {
+      finalAmt = Math.max(0, afterPartner - Number(APPLIED_COUPON.discount || 0));
+    } else if (APPLIED_COUPON) {
+      APPLIED_COUPON = null; document.getElementById('couponAppliedBox').style.display = 'none';
+    }
+
+    if (finalAmt < sub) {
       oldEl.innerText = sub.toLocaleString('fa-IR') + ' ت';
       oldEl.style.display = 'inline';
-      document.getElementById('totalOrderPrice').innerText = Number(APPLIED_COUPON.final_total).toLocaleString('fa-IR');
     } else {
-      if (APPLIED_COUPON) { APPLIED_COUPON = null; document.getElementById('couponAppliedBox').style.display = 'none'; }
       oldEl.style.display = 'none';
-      document.getElementById('totalOrderPrice').innerText = sub.toLocaleString('fa-IR');
+    }
+    document.getElementById('totalOrderPrice').innerText = finalAmt.toLocaleString('fa-IR');
+
+    // نمایش هوشمند تخفیف همکار و کش‌بک خرید
+    const lh = document.getElementById('purchaseLoyaltyHint');
+    const lt = document.getElementById('purchaseLoyaltyText');
+    if (lh && lt) {
+      const cfg = window.ROSA_CONFIG || {};
+      const parts = [];
+      if (pDisc > 0) parts.push(`🌟 تخفیف همکار (${pPct}٪): ${pDisc.toLocaleString('fa-IR')}- ت`);
+      const canCb = cfg.cashback_enabled && cfg.cashback_percent > 0 && finalAmt >= (cfg.cashback_min_order || 0) && (!currentUser?.is_partner || cfg.cashback_for_partners);
+      if (canCb) {
+        const cbAmt = Math.floor(finalAmt * (cfg.cashback_percent / 100));
+        if (cbAmt > 0) parts.push(`🎁 کش‌بک پس از تکمیل: ${cbAmt.toLocaleString('fa-IR')} ت به کیف پول`);
+      }
+      if (parts.length) { lt.innerText = parts.join('  •  '); lh.classList.add('show'); }
+      else lh.classList.remove('show');
     }
   }
   function onSliderChange(val) { document.getElementById('qtyInput').value = val; updateTotal(val); }
@@ -2510,10 +3164,12 @@
     const link = document.getElementById('targetLinkInput').value.trim();
     const qty = parseInt(document.getElementById('qtyInput').value) || 0;
     const total = document.getElementById('totalOrderPrice').innerText;
-    if (!link) { showModal('خطا', 'لطفاً لینک یا آیدی مقصد را وارد نمایید.', 'error'); return; }
+    const isNoLink = selectedService.link_type === 'no_link';
+    const finalLink = (isNoLink && !link) ? 'تحویل درون‌برنامه‌ای' : link;
+    if (!isNoLink && !link) { showModal('خطا', 'لطفاً لینک یا مشخصات مقصد را وارد نمایید.', 'error'); return; }
     document.getElementById('confirmText').style.whiteSpace = 'pre-line';
     const cpLine = APPLIED_COUPON ? `\nکد تخفیف: ${APPLIED_COUPON.code} (-${Number(APPLIED_COUPON.discount).toLocaleString('fa-IR')} ت)` : '';
-    askConfirm(`از ثبت این سفارش مطمئنی؟\n\nسرویس: ${selectedService.title}\nتعداد: ${qty.toLocaleString('fa-IR')}\nمقصد: ${link}${cpLine}\nمبلغ قابل پرداخت: ${total} تومان`, 'ثبت سفارش', () => {
+    askConfirm(`از ثبت این سفارش مطمئنی؟\n\nسرویس: ${selectedService.title}\nتعداد: ${qty.toLocaleString('fa-IR')}\nمقصد: ${finalLink}${cpLine}\nمبلغ قابل پرداخت: ${total} تومان`, 'ثبت سفارش', () => {
       ordBusy = true;
       const btn = document.getElementById('confirmOrderBtn');
       if (btn) btn.disabled = true;
@@ -2529,7 +3185,9 @@
     }
     const link = document.getElementById('targetLinkInput').value.trim();
     const qty = parseInt(document.getElementById('qtyInput').value) || 0;
-    if (!link) { showModal('خطا', 'لطفاً لینک یا آیدی مقصد را وارد نمایید.', 'error'); return; }
+    const isNoLink = selectedService.link_type === 'no_link';
+    const finalLink = (isNoLink && !link) ? 'تحویل درون‌برنامه‌ای' : link;
+    if (!isNoLink && !link) { showModal('خطا', 'لطفاً لینک یا مشخصات مقصد را وارد نمایید.', 'error'); return; }
     if (qty < selectedService.min_order || qty > selectedService.max_order) {
       showModal('تعداد نامعتبر', `تعداد باید بین ${Number(selectedService.min_order).toLocaleString('fa-IR')} تا ${Number(selectedService.max_order).toLocaleString('fa-IR')} باشد.`, 'error');
       return;
@@ -2537,7 +3195,7 @@
     try {
       const data = await api('submit_order', {
         service_id: selectedService.id,
-        link,
+        link: finalLink,
         quantity: qty,
         coupon_code: APPLIED_COUPON ? APPLIED_COUPON.code : ''
       });
@@ -2663,7 +3321,7 @@
     if (!document.getElementById('subView').classList.contains('open')) pushNavState();
     document.getElementById('subView').classList.add('open');
     const j = await api('my_wallet_ledger');
-    const txMap = { order:'خرید سفارش', package:'خرید پکیج', refund:'برگشت وجه', topup_card:'شارژ کارت‌به‌کارت', myket:'شارژ مایکت', digipay:'شارژ آنلاین', signup_bonus:'هدیه ثبت‌نام', admin_adjust:'ویرایش مدیریت' };
+    const txMap = { order:'خرید سفارش', package:'خرید پکیج', refund:'برگشت وجه', topup_card:'شارژ کارت‌به‌کارت', myket:'شارژ مایکت', digipay:'شارژ آنلاین', signup_bonus:'هدیه ثبت‌نام', cashback:'🎁 کش‌بک خرید', admin_adjust:'ویرایش مدیریت' };
     box.innerHTML = (j.data || []).map(l => {
       const pos = Number(l.delta) >= 0;
       return `<div class="summary-card" style="display:block;margin-bottom:9px">
@@ -2710,6 +3368,20 @@
     }
 
     const activeSecs = [...sections].filter(s => s && s.enabled !== false).sort((a,b) => (Number(a.order)||0) - (Number(b.order)||0));
+    const hasQuickGrid = activeSecs.some(s => s.type === 'quick_grid');
+    if (!hasQuickGrid) {
+      const defQuick = {
+        id: 'sec_auto_qgrid', type: 'quick_grid', title: '', cols: 4, enabled: true, order: 1.5,
+        tiles: [
+          { title: 'شماره مجازی', icon: 'fa-sim-card', color: 'linear-gradient(135deg,#7c3aed,#6d28d9)', badge: 'آنی', enabled: true, link: { type: 'virtual' } },
+          { title: 'فروشگاه خدمات', icon: 'fa-store', color: 'linear-gradient(135deg,#0ea5e9,#2563eb)', badge: '', enabled: true, link: { type: 'category', slug: 'all' } },
+          { title: 'رز گرام', icon: 'fa-comments', color: 'linear-gradient(135deg,#ec4899,#8b5cf6)', badge: 'جدید', enabled: true, link: { type: 'rosagram' } },
+          { title: 'شارژ کیف پول', icon: 'fa-wallet', color: 'linear-gradient(135deg,#10b981,#059669)', badge: '', enabled: true, link: { type: 'wallet' } }
+        ]
+      };
+      const slIdx = activeSecs.findIndex(s => s.type === 'slider');
+      activeSecs.splice(slIdx >= 0 ? slIdx + 1 : 0, 0, defQuick);
+    }
     let html = '';
     const slidersToBind = [];
     let hasCountdown = false;
@@ -2725,6 +3397,27 @@
             <div class="hs-track" id="${sid}_track">${slides.map((sl, k) => `<div class="hs-slide" style="background-image:url('${sl.image.replace(/'/g, '%27')}')" onclick="openSliderLink('${sid}',${k})"></div>`).join('')}</div>
           </div>
           <div class="hs-dots-below" id="${sid}_dots">${slides.length > 1 ? slides.map((_, k) => `<span class="hs-dot ${k===0?'on':''}"></span>`).join('') : ''}</div>
+        </div>`;
+      }
+      else if (sec.type === 'quick_grid') {
+        const tiles = (sec.tiles || []).filter(x => x && x.enabled !== false);
+        if (!tiles.length) return;
+        const cols = [2, 3, 4].includes(Number(sec.cols)) ? Number(sec.cols) : 4;
+        const cl = c => String(c || 'linear-gradient(135deg,#7c3aed,#6d28d9)').replace(/"/g, '');
+        const ic = n => String(n || 'fa-star').replace(/[^a-z\-]/g, '');
+        window['_SEC_TILES_' + si] = tiles;
+        html += `<div class="dyn-sec">
+          ${sec.title ? `<div class="section-title"><span>${esc(sec.title)}</span></div>` : ''}
+          ${sec.subtitle ? `<div class="dyn-sec-sub">${esc(sec.subtitle)}</div>` : ''}
+          <div class="qgrid cols-${cols}">${tiles.map((t, ti) => `
+            <div class="qtile" onclick="openSecTileLink(${si},${ti})">
+              ${t.badge ? `<span class="qtile-badge">${esc(t.badge)}</span>` : ''}
+              <div class="qtile-ico" style="background:${t.image ? 'var(--bg-card-soft)' : cl(t.color)}">
+                ${t.image ? `<img src="${esc(t.image)}" alt="${esc(t.title)}" loading="lazy">` : `<i class="fa-solid ${ic(t.icon)}"></i>`}
+              </div>
+              <div class="qtile-title">${esc(t.title)}</div>
+              ${t.sub ? `<div class="qtile-sub">${esc(t.sub)}</div>` : ''}
+            </div>`).join('')}</div>
         </div>`;
       }
       else if (sec.type === 'products') {
@@ -2876,6 +3569,10 @@
     const arr = window['_SEC_CARDS_' + si] || [];
     if (arr[ci]) openLinkObj(arr[ci].link);
   }
+  function openSecTileLink(si, ti) {
+    const arr = window['_SEC_TILES_' + si] || [];
+    if (arr[ti]) openLinkObj(arr[ti].link);
+  }
   function openLinkObj(l) {
     l = l || { type: 'none' };
     if (l.type === 'service' && l.id) return openPurchaseView(l.id);
@@ -2883,7 +3580,8 @@
     if (l.type === 'category' && l.slug) return openServicesWithFilter(l.slug);
     if (l.type === 'virtual') return openVirtualTab();
     if (l.type === 'wallet') return openWalletView();
-    if (l.type === 'tickets') return openTickets();
+    if (l.type === 'tickets' || l.type === 'rosagram') return openSupportHub();
+    if (l.type === 'channel') return openTgChannel();
     if (l.type === 'url' && l.url) window.open(l.url, '_blank');
   }
 
@@ -3183,7 +3881,7 @@
     try {
       const data = await compressImage(f);
       if (data.length > 2800000) throw new Error('big');
-      const j = await api('create_topup', { gateway_id: selGw.id, amount: cardAmt, receipt: data });
+      const j = await api('create_topup', { gateway_id: selGw.id, amount: cardAmt, receipt: data, in_app: IS_APP ? 1 : 0 });
       if (j.status === 'success') { closeCard(); showModal('فیش ثبت شد', j.message, 'success'); openTopups(); }
       else showModal('خطا', j.message, 'error');
     } catch (e) { showModal('خطا', e.message === 'big' ? 'حجم تصویر زیاد است.' : 'تصویر فیش خوانده نشد.', 'error'); }
@@ -3250,7 +3948,7 @@
       </div>`).join('') || '<div style="text-align:center;padding:24px;color:var(--text-muted)">هنوز کسی را دعوت نکرده‌اید.</div>'}`;
   }
   function shareRef() {
-    if (navigator.share) navigator.share({ title: 'رز پنل', text: 'با این لینک ثبت‌نام کن و خدمات شبکه‌های اجتماعی را سریع سفارش بده', url: REF_LINK }).catch(() => {});
+    if (navigator.share) navigator.share({ title: 'رُز پنل', text: 'با این لینک ثبت‌نام کن و خدمات شبکه‌های اجتماعی را سریع سفارش بده', url: REF_LINK }).catch(() => {});
     else copyText(REF_LINK, 'لینک دعوت کپی شد.');
   }
 
@@ -3297,9 +3995,16 @@
     document.getElementById('headerBalance').innerText = balStr;
     document.getElementById('walletBalanceBig').innerText = balStr;
     const pb = document.getElementById('profileBalanceBig'); if (pb) pb.innerText = balStr;
-    const pn = document.getElementById('profCardName'); if (pn) pn.innerText = currentUser.name || 'کاربر رز پنل';
+    const pn = document.getElementById('profCardName'); if (pn) pn.innerText = currentUser.name || 'کاربر رُز پنل';
     const pu = document.getElementById('profCardUser'); if (pu) pu.innerText = currentUser.username ? ('@' + currentUser.username) : '';
     const pe = document.getElementById('profSummaryEmail'); if (pe) pe.innerText = (currentUser.name || '') + (currentUser.email ? (' • ' + currentUser.email) : '');
+    const pb2 = document.getElementById('profPartnerBadge');
+    if (pb2) {
+      if (logged && currentUser.is_partner && Number(currentUser.partner_discount) > 0) {
+        pb2.innerHTML = `<span class="partner-pill"><i class="fa-solid fa-crown"></i> همکار ویژه (${Number(currentUser.partner_discount)}٪ تخفیف)</span>`;
+        pb2.style.display = 'block';
+      } else pb2.style.display = 'none';
+    }
     document.getElementById('profileName').value = currentUser.name || '';
     document.getElementById('profileEmail').value = currentUser.email || '';
     document.getElementById('walletGuestBox').style.display = logged ? 'none' : 'block';
@@ -3307,7 +4012,13 @@
     document.getElementById('profileGuestBox').style.display = logged ? 'none' : 'block';
     document.getElementById('profileMemberBox').style.display = logged ? 'block' : 'none';
   }
-  function logoutUser() { localStorage.removeItem('rosa_user'); localStorage.removeItem('rosa_token'); location.reload(); }
+  function logoutUser() {
+    const fcmTk = localStorage.getItem('rosa_fcm_token');
+    if (fcmTk && TOKEN) {
+      try { fetch(API_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'fcm_unregister', token: TOKEN, fcm_token: fcmTk }) }); } catch (e) {}
+    }
+    localStorage.removeItem('rosa_user'); localStorage.removeItem('rosa_token'); location.reload();
+  }
 
   /* سفارش‌های من (ارتقایافته با شماره سفارش، رنگ وضعیت، رفرش، سفارش مجدد و پیگیری) */
   function closeSub() { document.getElementById('subView').classList.remove('open'); }
@@ -3327,8 +4038,9 @@
           <span class="badge-tag ${stCls(o.status)}">${esc(o.status)}</span>
         </div>
         <div style="font-size:12px;color:var(--text-muted);margin-top:6px;direction:ltr;text-align:right;word-break:break-all">${esc(o.target_link)}</div>
-        <div style="font-size:12px;color:var(--text-muted);margin-top:5px">تعداد: ${Number(o.quantity).toLocaleString('fa-IR')} • مبلغ: <b>${Number(o.amount).toLocaleString('fa-IR')} ت</b>${o.coupon_code ? ` • کد ${esc(o.coupon_code)}` : ''}</div>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:3px">${esc(o.created_at || '')}</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:5px">تعداد: ${Number(o.quantity).toLocaleString('fa-IR')} • مبلغ: <b>${Number(o.amount).toLocaleString('fa-IR')} ت</b>${o.coupon_code ? ` • کد ${esc(o.coupon_code)}` : ''}${Number(o.partner_discount_amount) > 0 ? ` • <span style="color:#f59e0b;font-weight:800">همکار -${Number(o.partner_discount_amount).toLocaleString('fa-IR')} ت</span>` : ''}${Number(o.cashback_amount) > 0 ? ` • <span style="color:#10b981;font-weight:800">🎁 کش‌بک +${Number(o.cashback_amount).toLocaleString('fa-IR')} ت</span>` : ''}</div>
+        ${o.delivery_info ? `<div class="delivery-box"><div style="font-weight:900;color:var(--primary);margin-bottom:4px"><i class="fa-solid fa-key"></i> اطلاعات تحویل سفارش:</div><div style="white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text">${esc(o.delivery_info)}</div><button type="button" class="btn-mini pri" style="margin-top:7px" onclick="copyText(MY_ORDERS_CACHE[${i}].delivery_info,'اطلاعات تحویل کپی شد.')"><i class="fa-regular fa-copy"></i> کپی اطلاعات</button></div>` : ''}
+        <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${esc(o.created_at || '')}</div>
         <div style="display:flex;gap:8px;margin-top:10px">
           <button class="btn-mini pri" onclick="reorderItem(${i})"><i class="fa-solid fa-rotate-right"></i> سفارش مجدد</button>
           <button class="btn-mini" onclick="ticketForOrder(${o.id})"><i class="fa-solid fa-headset"></i> پیگیری</button>
@@ -3343,31 +4055,20 @@
     openPurchaseView(srv.id, o.target_link, o.quantity);
   }
   function ticketForOrder(oid) {
-    openTickets(`پیگیری سفارش #${oid}`);
+    if (needLogin()) return;
+    openTgChat('technical', { orderId: Number(oid), prefill: `سلام، لطفاً سفارش #${oid} را بررسی کنید.` });
   }
 
   async function openTickets(prefillTitle = '') {
     if (needLogin()) return;
-    document.getElementById('subTitle').innerText = 'پشتیبانی';
-    const box = document.getElementById('subBody');
-    if (!document.getElementById('subView').classList.contains('open')) pushNavState(); document.getElementById('subView').classList.add('open');
-    const j = await api('my_tickets');
-    box.innerHTML = `<div class="form-group"><label class="form-label">عنوان پیام</label><div class="input-with-action"><input id="tkTitle" value="${esc(prefillTitle)}" placeholder="موضوع پیام خود را بنویسید"></div></div>
-      <div class="form-group"><label class="form-label">متن پیام</label><div class="input-with-action"><textarea id="tkMsg" rows="3" placeholder="توضیحات خود را بنویسید..."></textarea></div></div>
-      <button id="sendTicketBtn" class="submit-order-btn" style="width:100%;justify-content:center;margin-bottom:18px" onclick="sendTicket()"><span>ارسال تیکت</span></button>` +
-      ((j.data || []).map(t => `<div class="summary-card" style="display:block;margin-bottom:10px">
-        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:13.5px"><span>${esc(t.title)}</span><span class="badge-tag ${t.reply ? 'green' : 'amber'}">${esc(t.status)}</span></div>
-        <div style="font-size:13px;margin-top:6px;white-space:pre-wrap">${esc(t.message)}</div>
-        ${t.reply ? `<div style="font-size:13px;margin-top:8px;color:#10b981;white-space:pre-wrap"><b>پاسخ:</b> ${esc(t.reply)}</div>` : ''}</div>`).join('')
-        || '<div style="text-align:center;padding:20px;color:var(--text-muted)">تیکتی ندارید.</div>');
-  }
-  async function sendTicket() {
-    if (needLogin()) return;
-    const btn = document.getElementById('sendTicketBtn'); if (btn) btn.disabled = true;
-    try {
-      const j = await api('create_ticket', { title: document.getElementById('tkTitle').value, message: document.getElementById('tkMsg').value });
-      if (j.status === 'success') openTickets(); else showModal('خطا', j.message, 'error');
-    } finally { if (btn) btn.disabled = false; }
+    const txt = String(prefillTitle || '').trim();
+    if (txt.includes('شارژ') || txt.includes('کیف پول') || txt.includes('فیش')) {
+      return openTgChat('finance', { prefill: txt });
+    }
+    if (txt.includes('سفارش')) {
+      return openTgChat('technical', { prefill: txt });
+    }
+    return openSupportHub();
   }
 
   /* ۹. بررسی آپدیت */
@@ -3555,6 +4256,803 @@
       || '<div style="text-align:center;padding:40px;color:var(--text-muted)">هنوز شماره‌ای نگرفته‌اید.</div>';
   }
   function vnOpenMy(i) { if (VN_MY[i]) vnShowOrder(VN_MY[i]); }
+  /* ================= نسخه ۵: کد تایید ایمیل (OTP) و بازیابی رمز عبور ================= */
+  let REG_OTP_TOKEN = '', REG_OTP_TIMER = null, FP_OTP_TIMER = null;
+
+  function onRegEmailChange() {
+    REG_OTP_TOKEN = '';
+    const st = document.getElementById('regOtpStatus');
+    if (st) { st.style.color = 'var(--text-muted)'; st.innerText = 'پس از وارد کردن ایمیل، روی «ارسال کد تایید» بزنید.'; }
+  }
+
+  function startOtpCountdown(btnId, sec, defaultLabel, timerRefName) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    let left = sec;
+    btn.disabled = true;
+    btn.innerText = `ارسال مجدد (${left})`;
+    if (timerRefName === 'reg') clearInterval(REG_OTP_TIMER);
+    else clearInterval(FP_OTP_TIMER);
+    const iv = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        clearInterval(iv);
+        btn.disabled = false;
+        btn.innerText = defaultLabel;
+      } else {
+        btn.innerText = `ارسال مجدد (${left})`;
+      }
+    }, 1000);
+    if (timerRefName === 'reg') REG_OTP_TIMER = iv;
+    else FP_OTP_TIMER = iv;
+  }
+
+  async function sendRegOtp() {
+    const email = (document.getElementById('authEmail')?.value || '').trim();
+    if (!email || !email.includes('@')) { showModal('ایمیل نامعتبر', 'ابتدا آدرس ایمیل معتبر وارد کنید.', 'error'); return; }
+    const btn = document.getElementById('regSendOtpBtn');
+    btn.disabled = true; btn.innerText = 'در حال ارسال...';
+    try {
+      const j = await api('send_register_otp', { email });
+      if (j.status === 'success') {
+        REG_OTP_TOKEN = '';
+        document.getElementById('regOtpInputRow').style.display = 'flex';
+        const st = document.getElementById('regOtpStatus');
+        st.style.color = '#10b981';
+        st.innerText = j.message || 'کد ۶ رقمی ارسال شد. پوشه Inbox و Spam را بررسی کنید.';
+        startOtpCountdown('regSendOtpBtn', Number(j.cooldown) || 90, 'ارسال مجدد کد', 'reg');
+        setTimeout(() => document.getElementById('regOtpCode')?.focus(), 100);
+      } else {
+        btn.disabled = false; btn.innerText = 'ارسال کد تایید';
+        showModal('خطا', j.message || 'ارسال کد ناموفق بود.', 'error');
+      }
+    } catch (e) {
+      btn.disabled = false; btn.innerText = 'ارسال کد تایید';
+      showModal('خطای سرور', 'ارتباط با سرور برقرار نشد.', 'error');
+    }
+  }
+
+  async function verifyRegOtp() {
+    const email = (document.getElementById('authEmail')?.value || '').trim();
+    const code = normDigits(document.getElementById('regOtpCode')?.value || '');
+    if (code.length !== 6) { showModal('کد ناقص', 'کد ۶ رقمی ارسال‌شده به ایمیل را کامل وارد کنید.', 'error'); return; }
+    const btn = document.getElementById('regVerifyOtpBtn');
+    btn.disabled = true; btn.innerText = '...';
+    try {
+      const j = await api('verify_otp', { email, purpose: 'register', code });
+      if (j.status === 'success' && j.otp_token) {
+        REG_OTP_TOKEN = j.otp_token;
+        const st = document.getElementById('regOtpStatus');
+        st.style.color = '#10b981';
+        st.innerText = '✅ ایمیل شما با موفقیت تایید شد! اکنون روی دکمه «ثبت‌نام» بزنید.';
+      } else {
+        showModal('خطا', j.message || 'کد تایید اشتباه است.', 'error');
+      }
+    } catch (e) {
+      showModal('خطای سرور', 'ارتباط با سرور برقرار نشد.', 'error');
+    } finally {
+      btn.disabled = false; btn.innerText = 'تایید کد';
+    }
+  }
+
+  async function sendResetOtp() {
+    const email = (document.getElementById('fpEmail')?.value || '').trim();
+    if (!email || !email.includes('@')) { showModal('ایمیل نامعتبر', 'ایمیل معتبر وارد کنید.', 'error'); return; }
+    const btn = document.getElementById('fpSendBtn');
+    btn.disabled = true;
+    try {
+      const j = await api('send_reset_otp', { email });
+      if (j.status === 'success') {
+        document.getElementById('fpStep2').style.display = 'block';
+        showModal('کد ارسال شد ✉️', j.message || 'کد بازیابی ۶ رقمی به ایمیل شما ارسال شد.', 'success');
+        startOtpCountdown('fpSendBtn', Number(j.cooldown) || 90, 'ارسال مجدد کد', 'fp');
+      } else {
+        btn.disabled = false;
+        showModal('خطا', j.message || 'ارسال کد ناموفق بود.', 'error');
+      }
+    } catch (e) {
+      btn.disabled = false;
+      showModal('خطای سرور', 'ارتباط با سرور برقرار نشد.', 'error');
+    }
+  }
+
+  async function submitResetPass() {
+    const email = (document.getElementById('fpEmail')?.value || '').trim();
+    const code = normDigits(document.getElementById('fpCode')?.value || '');
+    const password = document.getElementById('fpNewPass')?.value || '';
+    if (code.length !== 6) { showModal('کد نامعتبر', 'کد ۶ رقمی ایمیل را وارد کنید.', 'error'); return; }
+    if (password.length < 6) { showModal('رمز کوتاه است', 'رمز عبور جدید باید حداقل ۶ کاراکتر باشد.', 'error'); return; }
+    const btn = document.getElementById('fpResetBtn');
+    btn.disabled = true;
+    try {
+      const j = await api('reset_password_otp', { email, code, password });
+      if (j.status === 'success') {
+        document.getElementById('fpCode').value = '';
+        document.getElementById('fpNewPass').value = '';
+        closeForgotView();
+        authMode('login');
+        document.getElementById('authUser').value = email;
+        showModal('رمز تغییر کرد ✅', j.message || 'رمز عبور جدید ثبت شد. اکنون وارد شوید.', 'success');
+      } else {
+        showModal('خطا', j.message || 'تغییر رمز ناموفق بود.', 'error');
+      }
+    } catch (e) {
+      showModal('خطای سرور', 'ارتباط با سرور برقرار نشد.', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  /* ================= نسخه ۵: سیستم پشتیبانی تلگرامی (۱ کانال + ۴ چت) ================= */
+  let TG_HUB_DATA = { channel: null, list: [], retention_days: 14 };
+  let TG_CUR_DEPT = null, TG_CUR_CONV_ID = 0, TG_MSGS = [], TG_HAS_MORE = false, TG_READ_MAX_ID = 0;
+  let TG_REPLY_TO = null, TG_ATTACH_IMG = '', TG_ATTACH_ORDER = null;
+  let TG_CHAT_POLL = null, TG_BADGE_POLL = null, TG_SEARCH_TIMER = null;
+  let TG_CH_POSTS = [], TG_CH_HAS_MORE = false, TG_CH_PINNED_ID = 0;
+
+  function tgFmtTime(dtStr) {
+    if (!dtStr) return '';
+    const d = new Date(String(dtStr).replace(' ', 'T'));
+    if (isNaN(d.getTime())) return String(dtStr).slice(11, 16);
+    const now = new Date();
+    const sameDay = d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
+    if (sameDay) return d.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+    return d.toLocaleDateString('fa-IR', { day: 'numeric', month: 'short' });
+  }
+  function tgFmtClock(dtStr) {
+    if (!dtStr) return '';
+    const d = new Date(String(dtStr).replace(' ', 'T'));
+    if (isNaN(d.getTime())) return String(dtStr).slice(11, 16);
+    return d.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+  }
+  function tgDayKey(dtStr) {
+    return String(dtStr || '').slice(0, 10);
+  }
+  function tgFmtDayPill(dtStr) {
+    if (!dtStr) return '';
+    const d = new Date(String(dtStr).replace(' ', 'T'));
+    if (isNaN(d.getTime())) return String(dtStr).slice(0, 10);
+    const now = new Date();
+    const todayStr = now.toISOString().slice(0, 10);
+    const yest = new Date(now.getTime() - 86400000).toISOString().slice(0, 10);
+    const dk = String(dtStr).slice(0, 10);
+    if (dk === todayStr) return 'امروز';
+    if (dk === yest) return 'دیروز';
+    return d.toLocaleDateString('fa-IR', { day: 'numeric', month: 'long' });
+  }
+  function tgLinkify(text) {
+    return esc(text).replace(/(https?:\/\/[^\s<]+)/gi, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  }
+
+  let TG_HUB_POLL = null, TG_APPEARANCE = { bg_preset: 'dots', bg_url: '', avatars: {} };
+
+  function applyRosaGramAppearance(app) {
+    if (!app || typeof app !== 'object') return;
+    TG_APPEARANCE = app;
+    const preset = app.bg_preset || 'dots';
+    const bgUrl = app.bg_url || '';
+    ['tgChatView', 'tgChannelView'].forEach(id => {
+      const el = document.getElementById(id); if (!el) return;
+      el.classList.remove('bg-dots', 'bg-waves', 'bg-purple', 'bg-clean');
+      if (bgUrl && (preset === 'custom' || bgUrl.startsWith('http'))) {
+        el.style.backgroundImage = `linear-gradient(rgba(14,22,33,.28), rgba(14,22,33,.28)), url('${bgUrl.replace(/'/g, "%27")}')`;
+        el.style.backgroundSize = 'cover';
+        el.style.backgroundPosition = 'center';
+      } else {
+        el.style.backgroundImage = '';
+        el.style.backgroundSize = '';
+        el.classList.add('bg-' + (['dots','waves','purple','clean'].includes(preset) ? preset : 'dots'));
+      }
+    });
+    const chAva = document.querySelector('#tgChannelView .tg-ava');
+    if (chAva) {
+      const u = (app.avatars && app.avatars.channel) || '';
+      chAva.innerHTML = u ? `<img src="${esc(u)}" alt="">` : '<i class="fa-solid fa-bullhorn"></i>';
+    }
+  }
+
+  function renderTgAvaInner(it, fallbackIcon) {
+    if (it && it.avatar_url) return `<img src="${esc(it.avatar_url)}" alt="">`;
+    return `<i class="fa-solid ${esc((it && it.icon) || fallbackIcon || 'fa-comments')}"></i>`;
+  }
+
+  function setHeaderSupportBadge(cnt) {
+    const b = document.getElementById('navRgBadge');
+    if (!b) return;
+    const n = Number(cnt) || 0;
+    if (n > 0) {
+      b.innerText = n > 99 ? '99+' : n.toLocaleString('fa-IR');
+      b.classList.add('show');
+    } else {
+      b.innerText = '';
+      b.classList.remove('show');
+    }
+  }
+
+  async function refreshSupportUnread() {
+    if (!TOKEN) { setHeaderSupportBadge(0); return; }
+    try {
+      const j = await api('chat_unread_summary');
+      if (j.status === 'success') setHeaderSupportBadge(j.total_unread || 0);
+    } catch (e) {}
+  }
+
+  function startSupportBadgePoller() {
+    clearInterval(TG_BADGE_POLL);
+    TG_BADGE_POLL = setInterval(() => {
+      if (TOKEN && document.visibilityState === 'visible') refreshSupportUnread();
+    }, 45000);
+  }
+
+  async function openSupportHub() {
+    if (needLogin()) return;
+    const v = document.getElementById('tgHubView');
+    if (!v.classList.contains('open')) pushNavState();
+    v.classList.add('open');
+    document.getElementById('tgHubSearch').value = '';
+    await loadSupportHub(true);
+    clearInterval(TG_HUB_POLL);
+    TG_HUB_POLL = setInterval(() => {
+      const hubOpen = document.getElementById('tgHubView').classList.contains('open');
+      const chatOpen = document.getElementById('tgChatView').classList.contains('open');
+      const chOpen = document.getElementById('tgChannelView').classList.contains('open');
+      if (hubOpen && !chatOpen && !chOpen && document.visibilityState === 'visible' && !document.getElementById('tgHubSearch').value.trim()) {
+        loadSupportHub(false);
+      }
+    }, 6000);
+  }
+  function closeSupportHub() {
+    clearInterval(TG_HUB_POLL);
+    TG_HUB_POLL = null;
+    document.getElementById('tgHubView').classList.remove('open');
+    refreshSupportUnread();
+  }
+
+  async function loadSupportHub(showLoading = false) {
+    const listEl = document.getElementById('tgHubList');
+    if (showLoading && !TG_HUB_DATA.list.length) {
+      listEl.innerHTML = '<div style="text-align:center;padding:42px;color:#7f91a4;font-size:13px">در حال بارگذاری گفتگوها...</div>';
+    }
+    try {
+      const j = await api('chat_departments');
+      if (j.status !== 'success') return;
+      TG_HUB_DATA = {
+        channel: j.channel || null,
+        list: j.data || [],
+        retention_days: Number(j.retention_days) || 14
+      };
+      if (j.appearance) applyRosaGramAppearance(j.appearance);
+      setHeaderSupportBadge(j.total_unread || 0);
+      renderSupportHub(document.getElementById('tgHubSearch')?.value || '');
+    } catch (e) {
+      listEl.innerHTML = '<div style="text-align:center;padding:40px;color:#f87171">خطا در دریافت لیست گفتگوها</div>';
+    }
+  }
+
+  function renderSupportHub(filterQ = '', msgHits = null) {
+    const listEl = document.getElementById('tgHubList');
+    const q = String(filterQ || '').trim().toLowerCase();
+    const items = [];
+    if (TG_HUB_DATA.channel) items.push({ ...TG_HUB_DATA.channel, isChannel: true });
+    (TG_HUB_DATA.list || []).forEach(d => items.push({ ...d, isChannel: false }));
+
+    const filtered = items.filter(it => !q || (it.title + ' ' + it.subtitle + ' ' + (it.last_message || '')).toLowerCase().includes(q));
+    let html = filtered.map(it => {
+      const isCh = !!it.isChannel;
+      const unread = Number(it.unread_count) || 0;
+      const ticks = (!isCh && it.last_sender === 'user')
+        ? `<i class="fa-solid ${it.last_is_read ? 'fa-check-double' : 'fa-check'} tg-ticks"></i>`
+        : '';
+      const timeStr = tgFmtTime(it.last_message_at);
+      const clickJs = isCh ? 'openTgChannel()' : `openTgChat('${esc(it.department)}')`;
+      return `<div class="tg-row" onclick="${clickJs}">
+        <div class="tg-ava" style="background:${esc(it.color || 'linear-gradient(135deg,#6366f1,#4f46e5)')}">
+          ${renderTgAvaInner(it)}
+        </div>
+        <div class="tg-row-main">
+          <div class="tg-row-top">
+            <div class="tg-row-name">
+              <span>${esc(it.title)}</span>
+              ${it.verified ? '<i class="fa-solid fa-circle-check tg-verified"></i>' : ''}
+              ${isCh ? '<i class="fa-solid fa-thumbtack tg-pin-ico"></i>' : ''}
+            </div>
+            <div class="tg-row-time">${ticks}<span>${esc(timeStr)}</span></div>
+          </div>
+          <div class="tg-row-bot">
+            <div class="tg-row-prev">${esc(it.last_message || it.subtitle || '')}</div>
+            ${unread > 0 ? `<span class="tg-unread-pill">${unread > 99 ? '99+' : unread.toLocaleString('fa-IR')}</span>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    if (msgHits && msgHits.length) {
+      const deptTitles = { finance: 'پشتیبانی مالی', technical: 'پشتیبانی فنی', management: 'مدیریت', education: 'آموزش و خدمات' };
+      html += `<div style="padding:10px 14px 4px;font-size:11.5px;font-weight:800;color:#60a5fa">نتایج در پیام‌های قبلی (${msgHits.length})</div>` +
+        msgHits.map(m => `<div class="tg-row" onclick="openTgChat('${esc(m.department)}')">
+          <div class="tg-ava tg-ava-sm" style="background:#242f3d"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div class="tg-row-main">
+            <div class="tg-row-top"><div class="tg-row-name">${esc(deptTitles[m.department] || m.department)}</div><div class="tg-row-time">${esc(tgFmtTime(m.created_at))}</div></div>
+            <div class="tg-row-prev">${esc(m.message)}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    if (!html) html = '<div style="text-align:center;padding:36px;color:#7f91a4">گفتگویی یافت نشد.</div>';
+    if (!q) {
+      html += `<div class="tg-hub-note"><i class="fa-solid fa-clock-rotate-left"></i> پیام‌های ۴ گفتگوی پشتیبانی به‌مدت <b>${TG_HUB_DATA.retention_days.toLocaleString('fa-IR')} روز</b> نگهداری می‌شوند • پست‌های کانال اطلاع‌رسانی دائمی هستند.</div>`;
+    }
+    listEl.innerHTML = html;
+  }
+
+  function onTgHubSearch(val) {
+    renderSupportHub(val);
+    clearTimeout(TG_SEARCH_TIMER);
+    const q = String(val || '').trim();
+    if (q.length < 2) return;
+    TG_SEARCH_TIMER = setTimeout(async () => {
+      try {
+        const j = await api('chat_search', { q });
+        if (j.status === 'success' && document.getElementById('tgHubSearch').value.trim() === q) {
+          renderSupportHub(q, j.data || []);
+        }
+      } catch (e) {}
+    }, 350);
+  }
+
+  /* ---- چت تلگرامی دپارتمان ---- */
+  async function openTgChat(dept, opts = {}) {
+    if (needLogin()) return;
+    TG_CUR_DEPT = dept;
+    TG_CUR_CONV_ID = 0;
+    TG_MSGS = [];
+    TG_HAS_MORE = false;
+    TG_READ_MAX_ID = 0;
+    clearTgReply();
+    clearTgAttachments();
+
+    const meta = (TG_HUB_DATA.list || []).find(x => x.department === dept);
+    if (meta) {
+      document.getElementById('tgChatTitle').innerText = meta.title;
+      document.getElementById('tgChatSub').innerText = meta.subtitle || 'پاسخگویی سریع';
+      const ava = document.getElementById('tgChatAva');
+      ava.style.background = meta.color || 'linear-gradient(135deg,#6366f1,#4f46e5)';
+      ava.innerHTML = renderTgAvaInner(meta, 'fa-headset');
+    }
+    if (opts.prefill) {
+      const inp = document.getElementById('tgChatInput');
+      inp.value = opts.prefill;
+      autoGrowTgInput(inp);
+    }
+    if (opts.orderId) {
+      TG_ATTACH_ORDER = { id: Number(opts.orderId), label: `سفارش #${opts.orderId}` };
+      renderTgAttachBanner();
+    }
+
+    const v = document.getElementById('tgChatView');
+    if (!v.classList.contains('open')) pushNavState();
+    v.classList.add('open');
+    document.getElementById('tgChatFeed').innerHTML = '<div style="text-align:center;padding:42px;color:#7f91a4;font-size:13px">در حال بارگذاری پیام‌ها...</div>';
+
+    await loadTgMessages({ initial: true });
+    clearInterval(TG_CHAT_POLL);
+    TG_CHAT_POLL = setInterval(() => {
+      if (TG_CUR_DEPT && document.getElementById('tgChatView').classList.contains('open') && document.visibilityState === 'visible') {
+        loadTgMessages({ poll: true });
+      }
+    }, 5000);
+  }
+
+  function closeTgChat() {
+    clearInterval(TG_CHAT_POLL);
+    TG_CUR_DEPT = null;
+    document.getElementById('tgChatView').classList.remove('open');
+    if (document.getElementById('tgHubView').classList.contains('open')) loadSupportHub(false);
+    else refreshSupportUnread();
+  }
+
+  async function loadTgMessages({ initial = false, poll = false, older = false } = {}) {
+    if (!TG_CUR_DEPT) return;
+    const params = { department: TG_CUR_DEPT, limit: 30 };
+    if (poll && TG_MSGS.length) params.after_id = TG_MSGS[TG_MSGS.length - 1].id;
+    if (older && TG_MSGS.length) params.before_id = TG_MSGS[0].id;
+
+    try {
+      const j = await api('chat_messages', params);
+      if (j.status !== 'success') return;
+      if (j.department) {
+        document.getElementById('tgChatTitle').innerText = j.department.title;
+        document.getElementById('tgChatSub').innerText = j.department.subtitle || 'پاسخگویی سریع';
+        const ava = document.getElementById('tgChatAva');
+        ava.style.background = j.department.color || 'linear-gradient(135deg,#6366f1,#4f46e5)';
+        ava.innerHTML = renderTgAvaInner(j.department, 'fa-headset');
+        if (j.appearance) applyRosaGramAppearance(j.appearance);
+      }
+      TG_CUR_CONV_ID = Number(j.conversation_id) || 0;
+      const newReadMax = Number(j.read_max_id) || 0;
+      const readChanged = newReadMax > TG_READ_MAX_ID;
+      TG_READ_MAX_ID = Math.max(TG_READ_MAX_ID, newReadMax);
+
+      const incoming = j.messages || [];
+      const feed = document.getElementById('tgChatFeed');
+      const nearBottom = (feed.scrollHeight - feed.scrollTop - feed.clientHeight) < 120;
+
+      if (initial) {
+        TG_MSGS = incoming;
+        TG_HAS_MORE = !!j.has_more;
+        renderTgMessages(j.department?.welcome || '');
+        feed.scrollTop = feed.scrollHeight;
+      } else if (older) {
+        const prevH = feed.scrollHeight;
+        const existIds = new Set(TG_MSGS.map(m => m.id));
+        const add = incoming.filter(m => !existIds.has(m.id));
+        TG_MSGS = add.concat(TG_MSGS);
+        TG_HAS_MORE = !!j.has_more;
+        renderTgMessages(j.department?.welcome || '');
+        feed.scrollTop = feed.scrollHeight - prevH;
+      } else if (poll) {
+        const existIds = new Set(TG_MSGS.map(m => m.id));
+        const add = incoming.filter(m => !existIds.has(m.id));
+        if (add.length || readChanged) {
+          TG_MSGS = TG_MSGS.concat(add);
+          renderTgMessages(j.department?.welcome || '');
+          if (add.length && nearBottom) feed.scrollTop = feed.scrollHeight;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function renderTgMessages(welcomeText = '') {
+    const feed = document.getElementById('tgChatFeed');
+    let html = '';
+    if (TG_HAS_MORE) {
+      html += `<button type="button" class="tg-more-btn" onclick="loadTgMessages({older:true})">مشاهده پیام‌های قدیمی‌تر</button>`;
+    }
+    if (!TG_MSGS.length && welcomeText) {
+      html += `<div class="tg-date-pill">شروع گفتگو</div>
+      <div class="tg-msg-row in">
+        <div class="tg-bubble">
+          <div class="tg-sender">تیم پشتیبانی رز پنل</div>
+          <div class="tg-msg-txt">${tgLinkify(welcomeText)}</div>
+        </div>
+      </div>`;
+    }
+    let lastDay = '';
+    for (const m of TG_MSGS) {
+      const dk = tgDayKey(m.created_at);
+      if (dk && dk !== lastDay) {
+        lastDay = dk;
+        html += `<div class="tg-date-pill">${esc(tgFmtDayPill(m.created_at))}</div>`;
+      }
+      const isOut = m.sender_type === 'user';
+      const isRead = isOut && (Number(m.is_read) === 1 || Number(m.id) <= TG_READ_MAX_ID);
+      const quoteHtml = m.reply_preview ? `<div class="tg-quote"><b>${esc(m.reply_preview.sender_name)}</b><span>${esc(m.reply_preview.preview)}</span></div>` : '';
+      const ordHtml = m.order_card ? `<div class="tg-ord-card">
+        <div class="oc-top"><span>📦 سفارش #${m.order_card.id}</span><span>${esc(m.order_card.provider_status_fa || m.order_card.status)}</span></div>
+        <div style="opacity:.9">${esc(m.order_card.service_name)} • ${Number(m.order_card.quantity).toLocaleString('fa-IR')} عدد</div>
+        <div style="opacity:.78;font-size:11px;margin-top:2px">مبلغ: ${Number(m.order_card.amount).toLocaleString('fa-IR')} تومان</div>
+      </div>` : '';
+      const imgHtml = m.image_url ? `<img class="tg-bubble-img" src="${esc(m.image_url)}" loading="lazy" onclick="openTgLightbox('${esc(m.image_url)}')">` : '';
+      const txtHtml = m.message ? `<div class="tg-msg-txt">${tgLinkify(m.message)}</div>` : '';
+      const safePrev = esc(String(m.message || (m.order_card ? 'سفارش #' + m.order_card.id : 'تصویر')).slice(0, 80)).replace(/'/g, '&#39;');
+      const safeName = esc(isOut ? 'شما' : (m.sender_name || 'پشتیبانی')).replace(/'/g, '&#39;');
+      html += `<div class="tg-msg-row ${isOut ? 'out' : 'in'}" id="tgMsg_${m.id}">
+        <div class="tg-bubble">
+          ${!isOut ? `<div class="tg-sender">${esc(m.sender_name || 'پشتیبانی')}</div>` : ''}
+          ${quoteHtml}${ordHtml}${imgHtml}${txtHtml}
+          <div class="tg-msg-meta">
+            <button type="button" class="reply-mini" onclick="setTgReply(${m.id},'${safeName}','${safePrev}')" title="پاسخ (ریپلای)"><i class="fa-solid fa-reply"></i></button>
+            <span>${esc(tgFmtClock(m.created_at))}</span>
+            ${isOut ? `<i class="fa-solid ${isRead ? 'fa-check-double' : 'fa-check'}" style="${isRead ? 'color:#bae6fd' : ''}"></i>` : ''}
+          </div>
+        </div>
+      </div>`;
+    }
+    feed.innerHTML = html;
+  }
+
+  function autoGrowTgInput(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(110, el.scrollHeight) + 'px';
+  }
+  function setTgReply(id, name, text) {
+    TG_REPLY_TO = { id, name, text };
+    document.getElementById('tgReplyName').innerText = 'پاسخ به ' + name;
+    document.getElementById('tgReplyText').innerText = text;
+    document.getElementById('tgReplyBanner').classList.add('show');
+    document.getElementById('tgChatInput')?.focus();
+  }
+  function clearTgReply() {
+    TG_REPLY_TO = null;
+    document.getElementById('tgReplyBanner')?.classList.remove('show');
+  }
+  function clearTgAttachments() {
+    TG_ATTACH_IMG = '';
+    TG_ATTACH_ORDER = null;
+    const f = document.getElementById('tgImgFile'); if (f) f.value = '';
+    document.getElementById('tgAttachBanner')?.classList.remove('show');
+  }
+  function renderTgAttachBanner() {
+    const b = document.getElementById('tgAttachBanner');
+    const p = document.getElementById('tgAttachPreview');
+    if (!TG_ATTACH_IMG && !TG_ATTACH_ORDER) { b.classList.remove('show'); return; }
+    let html = '';
+    if (TG_ATTACH_IMG) html += `<img src="${TG_ATTACH_IMG}" style="width:38px;height:38px;border-radius:8px;object-fit:cover">`;
+    if (TG_ATTACH_ORDER) html += `<span style="background:rgba(99,102,241,.22);color:#c7d2fe;padding:4px 9px;border-radius:9px;font-size:11.5px;font-weight:700">📦 ${esc(TG_ATTACH_ORDER.label)}</span>`;
+    else if (TG_ATTACH_IMG) html += `<span style="font-size:12px;color:#cbd5e1">تصویر آماده ارسال</span>`;
+    p.innerHTML = html;
+    b.classList.add('show');
+  }
+  async function onTgPickImage(inp) {
+    const f = inp.files?.[0];
+    if (!f) return;
+    try {
+      TG_ATTACH_IMG = await compressImage(f);
+      renderTgAttachBanner();
+    } catch (e) {
+      showModal('خطا', 'خواندن تصویر ناموفق بود.', 'error');
+    }
+  }
+  async function openTgOrderPicker() {
+    document.getElementById('tgOrderPicker').classList.add('active');
+    const box = document.getElementById('tgOrderPickerList');
+    box.innerHTML = 'در حال دریافت آخرین سفارش‌ها...';
+    try {
+      const j = await api('chat_my_recent_orders');
+      const list = j.data || [];
+      if (!list.length) { box.innerHTML = '<div style="text-align:center;padding:20px">سفارشی ثبت نکرده‌اید.</div>'; return; }
+      box.innerHTML = list.map(o => `<div class="summary-card" style="display:block;margin-bottom:8px;cursor:pointer" onclick="pickTgOrder(${o.id},'${esc(o.service_name).replace(/'/g,'')}')">
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:12.5px"><span>#${o.id} ${esc(o.service_name)}</span><span class="badge-tag purple">${esc(o.status)}</span></div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:4px">${Number(o.quantity).toLocaleString('fa-IR')} عدد • ${Number(o.amount).toLocaleString('fa-IR')} ت</div>
+      </div>`).join('');
+    } catch (e) { box.innerHTML = 'خطا در دریافت سفارش‌ها'; }
+  }
+  function closeTgOrderPicker() { document.getElementById('tgOrderPicker').classList.remove('active'); }
+  function pickTgOrder(id, title) {
+    TG_ATTACH_ORDER = { id, label: `سفارش #${id} (${title.slice(0, 26)})` };
+    closeTgOrderPicker();
+    renderTgAttachBanner();
+  }
+
+  async function sendTgMessage() {
+    if (!TG_CUR_DEPT) return;
+    const inp = document.getElementById('tgChatInput');
+    const message = inp.value.trim();
+    if (!message && !TG_ATTACH_IMG && !TG_ATTACH_ORDER) return;
+    const btn = document.getElementById('tgSendBtn');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    try {
+      const j = await api('chat_send', {
+        department: TG_CUR_DEPT,
+        message,
+        image_data: TG_ATTACH_IMG || '',
+        order_id: TG_ATTACH_ORDER ? TG_ATTACH_ORDER.id : 0,
+        reply_to_id: TG_REPLY_TO ? TG_REPLY_TO.id : 0
+      });
+      if (j.status === 'success' && j.message) {
+        inp.value = '';
+        autoGrowTgInput(inp);
+        clearTgReply();
+        clearTgAttachments();
+        TG_CUR_CONV_ID = Number(j.conversation_id) || TG_CUR_CONV_ID;
+        TG_MSGS.push(j.message);
+        renderTgMessages();
+        const feed = document.getElementById('tgChatFeed');
+        feed.scrollTop = feed.scrollHeight;
+      } else {
+        showModal('خطا', j.message || 'ارسال پیام ناموفق بود.', 'error');
+      }
+    } catch (e) {
+      showModal('خطای سرور', 'ارسال پیام ناموفق بود.', 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  /* ---- کانال اطلاع‌رسانی و پست ---- */
+  async function openTgChannel() {
+    if (needLogin()) return;
+    const v = document.getElementById('tgChannelView');
+    if (!v.classList.contains('open')) pushNavState();
+    v.classList.add('open');
+    await loadTgChannel(false);
+  }
+  function closeTgChannel() {
+    document.getElementById('tgChannelView').classList.remove('open');
+    if (document.getElementById('tgHubView').classList.contains('open')) loadSupportHub(false);
+    else refreshSupportUnread();
+  }
+  async function loadTgChannel(older = false) {
+    const feed = document.getElementById('tgChannelFeed');
+    if (!older) feed.innerHTML = '<div style="text-align:center;padding:42px;color:#7f91a4;font-size:13px">در حال دریافت پست‌های کانال...</div>';
+    const params = { limit: 30 };
+    if (older && TG_CH_POSTS.length) params.before_id = TG_CH_POSTS[0].id;
+    try {
+      const j = await api('chat_channel_posts', params);
+      if (j.status !== 'success') return;
+      if (j.appearance) applyRosaGramAppearance(j.appearance);
+      const incoming = j.posts || [];
+      TG_CH_HAS_MORE = !!j.has_more;
+      if (older) {
+        const prevH = feed.scrollHeight;
+        TG_CH_POSTS = incoming.concat(TG_CH_POSTS);
+        renderTgChannel();
+        feed.scrollTop = feed.scrollHeight - prevH;
+      } else {
+        TG_CH_POSTS = incoming;
+        renderTgChannel();
+        feed.scrollTop = feed.scrollHeight;
+      }
+      const pinBar = document.getElementById('tgChPinBar');
+      if (j.pinned_post) {
+        TG_CH_PINNED_ID = Number(j.pinned_post.id) || 0;
+        document.getElementById('tgChPinText').innerText = j.pinned_post.preview || j.pinned_post.title || '';
+        pinBar.classList.add('show');
+      } else {
+        TG_CH_PINNED_ID = 0;
+        pinBar.classList.remove('show');
+      }
+      document.getElementById('tgChannelSub').innerText = `${TG_CH_POSTS.length.toLocaleString('fa-IR')} پست • کانال رسمی`;
+      refreshSupportUnread();
+    } catch (e) {
+      feed.innerHTML = '<div style="text-align:center;padding:40px;color:#f87171">خطا در بارگذاری کانال</div>';
+    }
+  }
+  function renderTgChannel() {
+    const feed = document.getElementById('tgChannelFeed');
+    let html = '';
+    if (TG_CH_HAS_MORE) {
+      html += `<button type="button" class="tg-more-btn" onclick="loadTgChannel(true)">مشاهده پست‌های قدیمی‌تر</button>`;
+    }
+    if (!TG_CH_POSTS.length) {
+      feed.innerHTML = '<div style="text-align:center;padding:50px 20px;color:#7f91a4">هنوز پستی در کانال اطلاع‌رسانی منتشر نشده است.</div>';
+      return;
+    }
+    let lastDay = '';
+    for (const p of TG_CH_POSTS) {
+      const dk = tgDayKey(p.created_at);
+      if (dk && dk !== lastDay) {
+        lastDay = dk;
+        html += `<div class="tg-date-pill">${esc(tgFmtDayPill(p.created_at))}</div>`;
+      }
+      html += `<div class="tg-ch-post" id="tgChPost_${p.id}">
+        ${p.image_url ? `<img src="${esc(p.image_url)}" loading="lazy" onclick="openTgLightbox('${esc(p.image_url)}')">` : ''}
+        <div class="tg-ch-body">
+          ${p.title ? `<div class="tg-ch-title">${Number(p.is_pinned) === 1 ? '<i class="fa-solid fa-thumbtack" style="color:#ec4899;font-size:12px"></i>' : ''}<span>${esc(p.title)}</span></div>` : ''}
+          ${p.message ? `<div class="tg-ch-txt">${tgLinkify(p.message)}</div>` : ''}
+          <div class="tg-ch-foot">
+            <span><i class="fa-regular fa-eye"></i> ${Number(p.views_count || 1).toLocaleString('fa-IR')}</span>
+            <span>${esc(p.author_name || 'رز پنل')} • ${esc(tgFmtClock(p.created_at))}</span>
+          </div>
+        </div>
+      </div>`;
+    }
+    feed.innerHTML = html;
+  }
+  function scrollToPinnedPost() {
+    if (!TG_CH_PINNED_ID) return;
+    const el = document.getElementById('tgChPost_' + TG_CH_PINNED_ID);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function openTgLightbox(url) {
+    document.getElementById('tgLightboxImg').src = url;
+    document.getElementById('tgLightbox').classList.add('open');
+  }
+  function closeTgLightbox() {
+    document.getElementById('tgLightbox').classList.remove('open');
+  }
+
+  /* ================= نسخه ۵: پل پوش نوتیفیکیشن فایربیس (Capacitor / Android) ================= */
+  let FCM_INITED = false, INAPP_PUSH_DATA = null, INAPP_PUSH_TIMER = null;
+
+  async function registerFcmTokenToServer(tokenStr, platform = 'android') {
+    const tk = String(tokenStr || '').trim();
+    if (!TOKEN || tk.length < 20) return;
+    localStorage.setItem('rosa_fcm_token', tk);
+    try {
+      await api('fcm_register', {
+        fcm_token: tk,
+        platform,
+        device_info: (navigator.userAgent || '').slice(0, 110)
+      });
+    } catch (e) {}
+  }
+  // قلاب عمومی برای اپلیکیشن اندروید (WebView یا Native Bridge)
+  window.__onRosaFcmToken = (tk, plat) => registerFcmTokenToServer(tk, plat || 'android');
+
+  function handlePushDeepLink(data) {
+    if (!data || typeof data !== 'object') return;
+    const rt = String(data.route || '');
+    if (rt === 'chat' && data.department) { openTgChat(data.department); return; }
+    if (rt === 'channel') { openTgChannel(); return; }
+    if (rt === 'orders') { openOrders(); return; }
+    if (rt === 'wallet') { openWalletView(); return; }
+    if (rt === 'services') { switchTab('services'); return; }
+  }
+  function showInappPushToast(title, body, data) {
+    INAPP_PUSH_DATA = data || null;
+    document.getElementById('inappPushTitle').innerText = title || 'اعلان جدید رز پنل';
+    document.getElementById('inappPushBody').innerText = body || '';
+    const el = document.getElementById('inappPushToast');
+    el.classList.add('show');
+    clearTimeout(INAPP_PUSH_TIMER);
+    INAPP_PUSH_TIMER = setTimeout(() => el.classList.remove('show'), 5200);
+  }
+  function onInappPushClick() {
+    document.getElementById('inappPushToast').classList.remove('show');
+    if (INAPP_PUSH_DATA) handlePushDeepLink(INAPP_PUSH_DATA);
+  }
+
+  async function initPushNotifications() {
+    if (!TOKEN) return;
+    // ارسال مجدد توکن ذخیره‌شده در صورت ورود مجدد کاربر
+    const savedTk = localStorage.getItem('rosa_fcm_token');
+    if (savedTk) registerFcmTokenToServer(savedTk, 'android');
+
+    if (FCM_INITED) return;
+    const pn = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
+    if (!pn) {
+      // پشتیبانی از پل‌های سفارشی WebView اندروید
+      try {
+        if (window.RosaNativeBridge && typeof window.RosaNativeBridge.getFcmToken === 'function') {
+          const nativeTk = window.RosaNativeBridge.getFcmToken();
+          if (nativeTk) registerFcmTokenToServer(nativeTk, 'android');
+        }
+      } catch (e) {}
+      return;
+    }
+    FCM_INITED = true;
+    try {
+      if (typeof pn.createChannel === 'function') {
+        await pn.createChannel({ id: 'rosa_default', name: 'اعلان‌های رز پنل', description: 'وضعیت سفارش، شارژ کیف پول و پاسخ پشتیبانی', importance: 4, sound: 'default', vibration: true });
+      }
+      let perm = await pn.checkPermissions();
+      if (perm.receive === 'prompt') perm = await pn.requestPermissions();
+      if (perm.receive !== 'granted') return;
+
+      pn.addListener('registration', tk => {
+        if (tk && tk.value) registerFcmTokenToServer(tk.value, 'android');
+      });
+      pn.addListener('pushNotificationReceived', notif => {
+        showInappPushToast(notif?.title, notif?.body, notif?.data || {});
+        refreshSupportUnread();
+      });
+      pn.addListener('pushNotificationActionPerformed', act => {
+        handlePushDeepLink(act?.notification?.data || {});
+      });
+      await pn.register();
+    } catch (e) {}
+  }
+
+  /* ================= نسخه ۵.۵: درخواست هوشمند امتیاز در مایکت (ASO) ================= */
+  let MYKET_PROMPT_SHOWN = false;
+  function maybePromptMyketReview() {
+    if (MYKET_PROMPT_SHOWN || !IS_APP || !TOKEN) return;
+    const cfg = window.ROSA_CONFIG || {};
+    if (!cfg.myket_review_enabled) return;
+    if (!currentUser || Number(currentUser.completed_orders || 0) < 1) return;
+    const st = localStorage.getItem('rosa_myket_rev_v5');
+    if (st === 'done' || st === 'never') return;
+    if (st && Number(st) > Date.now()) return;
+    MYKET_PROMPT_SHOWN = true;
+    setTimeout(() => {
+      const m = document.getElementById('myketReviewModal');
+      if (m && activeTab === 'home') m.classList.add('active');
+    }, 2200);
+  }
+  function goMyketReview() {
+    localStorage.setItem('rosa_myket_rev_v5', 'done');
+    document.getElementById('myketReviewModal')?.classList.remove('active');
+    const url = (window.ROSA_CONFIG && window.ROSA_CONFIG.myket_review_url) || 'myket://comment?id=ir.rosavibe.panel';
+    try { location.href = url; } catch (e) {}
+  }
+  function dismissMyketReview(neverAgain) {
+    document.getElementById('myketReviewModal')?.classList.remove('active');
+    if (neverAgain) localStorage.setItem('rosa_myket_rev_v5', 'never');
+    else localStorage.setItem('rosa_myket_rev_v5', String(Date.now() + 7 * 86400000));
+  }
+
 </script>
 </body>
 </html>
