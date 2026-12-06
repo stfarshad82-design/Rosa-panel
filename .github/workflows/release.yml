@@ -35,6 +35,8 @@ jobs:
           done
 
       - name: آماده‌سازی پروژه اندروید
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
           source app-version.env
           mkdir -p www
@@ -42,6 +44,15 @@ jobs:
           npm install
           npx cap add android
           python3 myket-android/patch_android.py
+          if [ -f google-services.json ]; then
+            cp google-services.json android/app/google-services.json
+            echo "FCM OK: google-services.json copied from repo root"
+          elif [ -n "$GOOGLE_SERVICES_JSON_BASE64" ]; then
+            echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
+            echo "FCM OK: google-services.json decoded from secret"
+          else
+            echo "::warning::فایل google-services.json پیدا نشد؛ APK بدون پوش نوتیفیکیشن فایربیس ساخته می‌شود"
+          fi
           if [ ! -f assets/icon.png ]; then
             echo "::error::فایل assets/icon.png در ریپو پیدا نشد (باید داخل پوشه assets باشد)"
             exit 1
